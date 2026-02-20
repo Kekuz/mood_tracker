@@ -9,6 +9,6 @@ interface ProfileDao {
     @Upsert
     suspend fun saveProfile(profileDbModel: ProfileDbModel)
 
-    @Query("select * from profile")
-    suspend fun getProfile(): ProfileDbModel?
+    @Query("select * from profile where id = :id")
+    suspend fun getProfile(id: String): ProfileDbModel?
 }
