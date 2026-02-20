@@ -1,4 +1,4 @@
-rootProject.name = "MoodTraker"
+rootProject.name = "MoodTracker"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {

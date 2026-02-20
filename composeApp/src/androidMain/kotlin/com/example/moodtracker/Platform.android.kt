@@ -1,4 +1,4 @@
-package com.example.moodtraker
+package com.example.moodtracker
 
 import android.os.Build
 
