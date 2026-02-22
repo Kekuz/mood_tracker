@@ -13,6 +13,8 @@ private val LightColorScheme = lightColorScheme(
     onPrimaryContainer = md_theme_light_onPrimaryContainer,
     secondary = md_theme_light_secondary,
     onSecondary = md_theme_light_onSecondary,
+    outline = md_theme_light_outline,
+    background = md_theme_light_background
 )
 private val DarkColorScheme = darkColorScheme(
     primary = md_theme_light_onPrimary,
@@ -21,6 +23,8 @@ private val DarkColorScheme = darkColorScheme(
     onPrimaryContainer = md_theme_light_primaryContainer,
     secondary = md_theme_light_onSecondary,
     onSecondary = md_theme_light_secondary,
+    outline = md_theme_light_outline,
+    background = md_theme_dark_background
 )
 
 @Composable

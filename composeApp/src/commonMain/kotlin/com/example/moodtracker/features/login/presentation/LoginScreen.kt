@@ -1,34 +1,194 @@
 package com.example.moodtracker.features.login.presentation
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.moodtracker.ui.components.MoodTrackerButton
+import com.example.moodtracker.ui.components.MoodTrackerTextField
+import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextField
+import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextOption
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
+import moodtracker.composeapp.generated.resources.Res
+import moodtracker.composeapp.generated.resources.neutral_emotion
+import org.jetbrains.compose.resources.painterResource
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
     uiState: State<LoginUiState>,
     onLoginClick: () -> Unit,
 ) {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center,
-    ) {
-        Button(
-            onClick = onLoginClick
-        ) {
-            Text(
-                text = "Вход"
+    Scaffold(
+        modifier = Modifier,
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = "Вход",
+                        fontWeight = FontWeight.W600,
+                        fontSize = 20.sp,
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.padding(start = 16.dp)
+                    )
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primary
+                )
             )
+        },
+        bottomBar = {
+            MoodTrackerButton(
+                onClick = onLoginClick,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp)
+                    .navigationBarsPadding()
+            ) {
+                Text(
+                    text = "Войти",
+                    modifier = Modifier.padding(vertical = 4.dp)
+                )
+            }
         }
+    ) { innerPadding ->
+        val scrollState = rememberScrollState()
+        val keyboardController = LocalSoftwareKeyboardController.current
 
+        Column(
+            modifier = Modifier
+                .padding(innerPadding)
+                .fillMaxSize()
+                .verticalScroll(scrollState)
+                .pointerInput(Unit) {
+                    detectTapGestures(onTap = {
+                        keyboardController?.hide()
+                    })
+                }
+                .imePadding()
+        ) {
+            Column{
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(24.dp)
+                        .background(MaterialTheme.colorScheme.primary)
+                        .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .background(color = MaterialTheme.colorScheme.background)
+                            .fillMaxSize()
+                    ) {}
+                }
+                Text(
+                    text = "Добро пожаловать в",
+                    fontWeight = FontWeight.W600,
+                    fontSize = 24.sp,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(horizontal = 24.dp)
+                )
+                Text(
+                    text = "MoodTracker,",
+                    fontWeight = FontWeight.W600,
+                    fontSize = 24.sp,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(horizontal = 24.dp)
+                )
+                Text(
+                    text = "введите данные о вас",
+                    fontWeight = FontWeight.W400,
+                    fontSize = 16.sp,
+                    modifier = Modifier.padding(horizontal = 24.dp)
+                )
+
+                Column(
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier
+                        .fillMaxSize()
+                ) {
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 22.dp)
+                    ) {
+                        Spacer(modifier = Modifier.weight(1f))
+                        Box(
+                            modifier = Modifier.weight(2f),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Image(
+                                painter = painterResource(Res.drawable.neutral_emotion),
+                                contentDescription = "logo",
+                            )
+                        }
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
+
+                    MoodTrackerTextField(
+                        modifier = Modifier.padding(horizontal = 24.dp),
+                        labelText = "Имя",
+                        value = "", //todo сделать логику
+                        onValueChange = {},
+                    )
+                    MoodTrackerTextField(
+                        modifier = Modifier.padding(horizontal = 24.dp),
+                        labelText = "Дата рождения",
+                        value = "", //todo сделать логику
+                        onValueChange = {},
+                    )
+                    MoodTrackerDropDownTextField(
+                        value = "",
+                        options = listOf(
+                            MoodTrackerDropDownTextOption(
+                                id = "1",
+                                title = "Москва"
+                            ),
+                            MoodTrackerDropDownTextOption(
+                                id = "2",
+                                title = "Ростов-на-Дону"
+                            )
+                        ),
+                        onOptionClick = {},
+                        modifier = Modifier.padding(horizontal = 24.dp),
+                        labelText = "Город"
+                    )
+                }
+            }
+        }
     }
 }
 

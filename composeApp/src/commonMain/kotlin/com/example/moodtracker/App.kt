@@ -28,22 +28,10 @@ fun App() {
         Surface(
             modifier = Modifier
                 .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
-                .statusBarsPadding(),
         ) {
-            val currentBackStackEntry by navController.currentBackStackEntryAsState()
-            val currentRoute = currentBackStackEntry?.destination?.route
-
-            val needNavPadding = currentRoute != Home::class.qualifiedName
-
             NavHost(
                 navController = navController,
                 startDestination = LoginScreen,
-                modifier = if (needNavPadding) {
-                    Modifier.navigationBarsPadding()
-                } else {
-                    Modifier
-                }
             ) {
                 // login screen
                 loginScreen(navController)
