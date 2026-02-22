@@ -8,9 +8,6 @@ import androidx.navigation.compose.composable
 import com.example.moodtracker.features.home.navigation.navigateToHomeScreen
 import com.example.moodtracker.features.login.presentation.LoginScreen
 import com.example.moodtracker.features.login.presentation.LoginViewModel
-import com.example.moodtracker.features.main.navigation.navigateToMainScreen
-import com.example.moodtracker.features.main.presentation.MainScreen
-import com.example.moodtracker.features.main.presentation.MainViewModel
 import kotlinx.serialization.Serializable
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -27,7 +24,12 @@ fun NavGraphBuilder.loginScreen(navController: NavController) {
 
         LoginScreen(
             uiState = uiState,
-            onLoginClick = navController::navigateToHomeScreen
+            onLoginClick = navController::navigateToHomeScreen,
+            onNameValueChange = viewModel::onNameValueChange,
+            onDateValueChange = viewModel::onBirthDateValueChange,
+            showDatePickerDialog = viewModel::showDatePickDialog,
+            resetState = viewModel::resetState,
+            onChangeCityClick = viewModel::onCityChange,
         )
     }
 }

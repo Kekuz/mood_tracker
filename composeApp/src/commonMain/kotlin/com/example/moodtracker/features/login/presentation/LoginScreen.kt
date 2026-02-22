@@ -2,6 +2,7 @@ package com.example.moodtracker.features.login.presentation
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,12 +18,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDefaults
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
@@ -31,24 +37,33 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.moodtracker.core.DATE_PATTERN
+import com.example.moodtracker.core.formatted
 import com.example.moodtracker.ui.components.MoodTrackerButton
 import com.example.moodtracker.ui.components.MoodTrackerTextField
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextField
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextOption
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import moodtracker.composeapp.generated.resources.Res
 import moodtracker.composeapp.generated.resources.neutral_emotion
 import org.jetbrains.compose.resources.painterResource
+import kotlin.time.Instant
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
     uiState: State<LoginUiState>,
     onLoginClick: () -> Unit,
+    onNameValueChange: (String) -> Unit,
+    onDateValueChange: (Long?) -> Unit,
+    onChangeCityClick: (MoodTrackerDropDownTextOption) -> Unit,
+    showDatePickerDialog: () -> Unit,
+    resetState: () -> Unit,
 ) {
     Scaffold(
         modifier = Modifier,
@@ -88,6 +103,8 @@ fun LoginScreen(
         val scrollState = rememberScrollState()
         val keyboardController = LocalSoftwareKeyboardController.current
 
+        val datePickerState = rememberDatePickerState()
+
         Column(
             modifier = Modifier
                 .padding(innerPadding)
@@ -100,7 +117,7 @@ fun LoginScreen(
                 }
                 .imePadding()
         ) {
-            Column{
+            Column {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -161,17 +178,65 @@ fun LoginScreen(
                     MoodTrackerTextField(
                         modifier = Modifier.padding(horizontal = 24.dp),
                         labelText = "Имя",
-                        value = "", //todo сделать логику
-                        onValueChange = {},
+                        value = uiState.value.name,
+                        onValueChange = onNameValueChange,
                     )
-                    MoodTrackerTextField(
-                        modifier = Modifier.padding(horizontal = 24.dp),
-                        labelText = "Дата рождения",
-                        value = "", //todo сделать логику
-                        onValueChange = {},
-                    )
+                    // Вложенность с боксами нужна, чтобы правильно отобразить эффект нажатия на
+                    //  поле с датой рождения
+                    Box {
+                        MoodTrackerTextField(
+                            modifier = Modifier
+                                .padding(horizontal = 24.dp),
+                            labelText = "Дата рождения",
+                            value = uiState.value.birthDate?.let {
+                                Instant.fromEpochMilliseconds(it)
+                                    .toLocalDateTime(TimeZone.currentSystemDefault())
+                                    .date
+                                    .formatted(
+                                        DATE_PATTERN
+                                    )
+                            } ?: "",
+                            onValueChange = {},
+                            readOnly = true,
+                            disabledWithDefaultColors = true
+                        )
+                        Box(
+                            modifier = Modifier
+                                .matchParentSize()
+                                .padding(horizontal = 24.dp, vertical = 12.dp)
+                                .padding(bottom = 4.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .clickable(onClick = showDatePickerDialog)
+                        )
+                    }
+
+                    if (uiState.value.visibleState == LoginUiState.VisibleState.DatePickerDialog) {
+                        DatePickerDialog(
+                            onDismissRequest = resetState,
+                            confirmButton = {
+                                TextButton(
+                                    onClick = {
+                                        onDateValueChange(datePickerState.selectedDateMillis)
+                                        resetState()
+                                    }
+                                ) {
+                                    Text("OK")
+                                }
+                            },
+                            colors = DatePickerDefaults.colors(
+                                containerColor = MaterialTheme.colorScheme.background
+                            )
+                        ) {
+                            DatePicker(
+                                state = datePickerState,
+                                colors = DatePickerDefaults.colors(
+                                    containerColor = MaterialTheme.colorScheme.background
+                                )
+                            )
+                        }
+                    }
                     MoodTrackerDropDownTextField(
-                        value = "",
+                        value = uiState.value.city,
                         options = listOf(
                             MoodTrackerDropDownTextOption(
                                 id = "1",
@@ -182,7 +247,7 @@ fun LoginScreen(
                                 title = "Ростов-на-Дону"
                             )
                         ),
-                        onOptionClick = {},
+                        onOptionClick = onChangeCityClick,
                         modifier = Modifier.padding(horizontal = 24.dp),
                         labelText = "Город"
                     )
@@ -198,7 +263,12 @@ private fun Preview() {
     MoodTrackerTheme {
         LoginScreen(
             uiState = mutableStateOf(LoginUiState()),
-            onLoginClick = {}
+            onLoginClick = {},
+            onNameValueChange = {},
+            onDateValueChange = {},
+            onChangeCityClick = {},
+            showDatePickerDialog = {},
+            resetState = {},
         )
     }
 }
