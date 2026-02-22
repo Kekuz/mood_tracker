@@ -1,4 +1,4 @@
-package com.example.moodtracker.theme
+package com.example.moodtracker.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

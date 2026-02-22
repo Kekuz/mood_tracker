@@ -1,0 +1,33 @@
+package com.example.moodtracker.features.login.navigation
+
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavController
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavOptions
+import androidx.navigation.compose.composable
+import com.example.moodtracker.features.home.navigation.navigateToHomeScreen
+import com.example.moodtracker.features.login.presentation.LoginScreen
+import com.example.moodtracker.features.login.presentation.LoginViewModel
+import com.example.moodtracker.features.main.navigation.navigateToMainScreen
+import com.example.moodtracker.features.main.presentation.MainScreen
+import com.example.moodtracker.features.main.presentation.MainViewModel
+import kotlinx.serialization.Serializable
+import org.koin.compose.viewmodel.koinViewModel
+
+@Serializable
+object LoginScreen
+
+fun NavController.navigateToLoginScreen(navOptions: NavOptions? = null) =
+    navigate(LoginScreen, navOptions)
+
+fun NavGraphBuilder.loginScreen(navController: NavController) {
+    composable<LoginScreen> {
+        val viewModel = koinViewModel<LoginViewModel>()
+        val uiState = viewModel.uiState.collectAsStateWithLifecycle()
+
+        LoginScreen(
+            uiState = uiState,
+            onLoginClick = navController::navigateToHomeScreen
+        )
+    }
+}

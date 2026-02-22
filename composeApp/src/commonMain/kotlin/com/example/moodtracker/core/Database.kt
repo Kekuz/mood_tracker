@@ -4,10 +4,9 @@ import androidx.room.ConstructedBy
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
-import androidx.room.TypeConverters
 import androidx.sqlite.SQLiteDriver
-import com.example.moodtracker.features.ProfileDao
-import com.example.moodtracker.features.ProfileDbModel
+import com.example.moodtracker.features.profile.data.ProfileDao
+import com.example.moodtracker.features.profile.data.ProfileDbModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 

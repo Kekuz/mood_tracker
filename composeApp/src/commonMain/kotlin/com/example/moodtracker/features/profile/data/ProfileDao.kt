@@ -1,4 +1,4 @@
-package com.example.moodtracker.features
+package com.example.moodtracker.features.profile.data
 
 import androidx.room.Dao
 import androidx.room.Query
