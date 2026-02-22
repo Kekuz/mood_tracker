@@ -58,8 +58,7 @@ fun LoginScreen(
                 title = {
                     Text(
                         text = "Вход",
-                        fontWeight = FontWeight.W600,
-                        fontSize = 20.sp,
+                        style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.padding(start = 16.dp)
                     )
@@ -79,6 +78,7 @@ fun LoginScreen(
             ) {
                 Text(
                     text = "Войти",
+                    style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.padding(vertical = 4.dp)
                 )
             }
@@ -115,22 +115,21 @@ fun LoginScreen(
                 }
                 Text(
                     text = "Добро пожаловать в",
-                    fontWeight = FontWeight.W600,
-                    fontSize = 24.sp,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontSize = 28.sp,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(horizontal = 24.dp)
                 )
                 Text(
                     text = "MoodTracker,",
-                    fontWeight = FontWeight.W600,
+                    style = MaterialTheme.typography.titleLarge,
                     fontSize = 24.sp,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(horizontal = 24.dp)
                 )
                 Text(
                     text = "введите данные о вас",
-                    fontWeight = FontWeight.W400,
-                    fontSize = 16.sp,
+                    style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier.padding(horizontal = 24.dp)
                 )
 

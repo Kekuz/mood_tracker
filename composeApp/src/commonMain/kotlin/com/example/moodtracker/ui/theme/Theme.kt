@@ -38,6 +38,7 @@ fun MoodTrackerTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        content = content
+        typography = getTypography(),
+        content = content,
     )
 }

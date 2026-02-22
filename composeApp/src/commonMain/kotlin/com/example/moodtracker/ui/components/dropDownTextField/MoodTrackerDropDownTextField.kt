@@ -58,6 +58,7 @@ fun MoodTrackerDropDownTextField(
                 labelText?.let {
                     Text(
                         text = labelText,
+                        style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.outline,
                     )
                 }
@@ -86,7 +87,12 @@ fun MoodTrackerDropDownTextField(
             Column {
                 options.forEach { selectionOption ->
                     DropdownMenuItem(
-                        text = { Text(text = selectionOption.title) },
+                        text = {
+                            Text(
+                                text = selectionOption.title,
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        },
                         onClick = {
                             onOptionClick(selectionOption)
                             expanded = false

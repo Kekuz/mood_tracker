@@ -42,6 +42,7 @@ fun MoodTrackerTextField(
             labelText?.let {
                 Text(
                     text = labelText,
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.outline
                 )
             }
@@ -51,7 +52,6 @@ fun MoodTrackerTextField(
                 Text(
                     text = errorHint,
                     style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.W400
                 )
             }
         },
