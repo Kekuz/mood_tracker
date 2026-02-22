@@ -74,6 +74,7 @@ fun LoginScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp)
+                    .padding(bottom = 16.dp)
                     .navigationBarsPadding()
             ) {
                 Text(
