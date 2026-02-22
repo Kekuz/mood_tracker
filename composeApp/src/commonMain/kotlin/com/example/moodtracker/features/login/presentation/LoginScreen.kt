@@ -24,6 +24,7 @@ import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -32,6 +33,7 @@ import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,8 +42,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.moodtracker.core.DATE_PATTERN
-import com.example.moodtracker.core.formatted
 import com.example.moodtracker.ui.components.MoodTrackerButton
 import com.example.moodtracker.ui.components.MoodTrackerTextField
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextField
@@ -52,6 +52,7 @@ import kotlinx.datetime.toLocalDateTime
 import moodtracker.composeapp.generated.resources.Res
 import moodtracker.composeapp.generated.resources.neutral_emotion
 import org.jetbrains.compose.resources.painterResource
+import kotlin.time.Clock
 import kotlin.time.Instant
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -103,7 +104,26 @@ fun LoginScreen(
         val scrollState = rememberScrollState()
         val keyboardController = LocalSoftwareKeyboardController.current
 
-        val datePickerState = rememberDatePickerState()
+
+        val datePickerState = rememberDatePickerState(
+            yearRange = 1900..uiState.value.currentDateTime.year,
+            selectableDates = object : SelectableDates {
+                val today = uiState.value.currentDateTime.date
+
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                    val selectedDate = Instant
+                        .fromEpochMilliseconds(utcTimeMillis)
+                        .toLocalDateTime(TimeZone.currentSystemDefault())
+                        .date
+
+                    return selectedDate <= today
+                }
+
+                override fun isSelectableYear(year: Int): Boolean {
+                    return year <= today.year
+                }
+            }
+        )
 
         Column(
             modifier = Modifier
@@ -180,6 +200,7 @@ fun LoginScreen(
                         labelText = "Имя",
                         value = uiState.value.name,
                         onValueChange = onNameValueChange,
+                        isError = uiState.value.isNameError,
                     )
                     // Вложенность с боксами нужна, чтобы правильно отобразить эффект нажатия на
                     //  поле с датой рождения
@@ -188,17 +209,10 @@ fun LoginScreen(
                             modifier = Modifier
                                 .padding(horizontal = 24.dp),
                             labelText = "Дата рождения",
-                            value = uiState.value.birthDate?.let {
-                                Instant.fromEpochMilliseconds(it)
-                                    .toLocalDateTime(TimeZone.currentSystemDefault())
-                                    .date
-                                    .formatted(
-                                        DATE_PATTERN
-                                    )
-                            } ?: "",
+                            value = uiState.value.birthDate ?: "",
                             onValueChange = {},
                             readOnly = true,
-                            disabledWithDefaultColors = true
+                            isError = uiState.value.isBirthDateError,
                         )
                         Box(
                             modifier = Modifier
@@ -247,6 +261,7 @@ fun LoginScreen(
                                 title = "Ростов-на-Дону"
                             )
                         ),
+                        isError = uiState.value.isCityError,
                         onOptionClick = onChangeCityClick,
                         modifier = Modifier.padding(horizontal = 24.dp),
                         labelText = "Город"

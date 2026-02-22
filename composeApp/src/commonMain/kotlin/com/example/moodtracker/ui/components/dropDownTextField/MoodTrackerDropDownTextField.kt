@@ -36,6 +36,7 @@ fun MoodTrackerDropDownTextField(
     value: String,
     options: List<MoodTrackerDropDownTextOption>,
     onOptionClick: (MoodTrackerDropDownTextOption) -> Unit,
+    isError: Boolean = false,
     labelText: String? = null,
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -53,6 +54,7 @@ fun MoodTrackerDropDownTextField(
         OutlinedTextField(
             readOnly = true,
             value = value,
+            isError = isError,
             onValueChange = { /*Nothing*/ },
             label = {
                 labelText?.let {

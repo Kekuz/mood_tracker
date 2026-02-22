@@ -24,7 +24,9 @@ fun NavGraphBuilder.loginScreen(navController: NavController) {
 
         LoginScreen(
             uiState = uiState,
-            onLoginClick = navController::navigateToHomeScreen,
+            onLoginClick = {
+                viewModel.onLoginClick(navController::navigateToHomeScreen)
+            },
             onNameValueChange = viewModel::onNameValueChange,
             onDateValueChange = viewModel::onBirthDateValueChange,
             showDatePickerDialog = viewModel::showDatePickDialog,
