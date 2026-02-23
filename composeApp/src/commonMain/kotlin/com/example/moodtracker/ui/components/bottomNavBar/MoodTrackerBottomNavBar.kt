@@ -14,6 +14,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.moodtracker.features.home.navigation.navigateToNavItem
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
+import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun MoodTrackerNavBar(
@@ -34,8 +35,8 @@ fun MoodTrackerNavBar(
                 onClick = { navController.navigateToNavItem(navItem.route) },
                 icon = {
                     Icon(
-                        imageVector = navItem.icon,
-                        contentDescription = null
+                        painter = painterResource(navItem.icon) ,
+                        contentDescription = null,
                     )
                 },
                 label = { Text(text = navItem.label) },

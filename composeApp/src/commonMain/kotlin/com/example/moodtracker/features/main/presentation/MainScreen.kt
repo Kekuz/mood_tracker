@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -27,6 +25,9 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
+import moodtracker.composeapp.generated.resources.Res
+import moodtracker.composeapp.generated.resources.ic_location
+import org.jetbrains.compose.resources.painterResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -43,7 +44,7 @@ fun MainScreen(
                     ) {
                         uiState.value.user?.city?.let {
                             Icon(
-                                imageVector = Icons.Default.LocationOn,
+                                painter = painterResource(Res.drawable.ic_location),
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onPrimary,
                             )

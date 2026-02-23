@@ -6,6 +6,7 @@ import com.example.moodtracker.core.DATE_PATTERN
 import com.example.moodtracker.core.formatted
 import com.example.moodtracker.features.login.domain.UserProfileModel
 import com.example.moodtracker.features.login.domain.UserRepository
+import com.example.moodtracker.features.login.domain.getMockCitiesForDropDownMenu
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextOption
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,6 +23,14 @@ class LoginViewModel(
 ) : ViewModel() {
     private val _uiState: MutableStateFlow<LoginUiState> = MutableStateFlow(LoginUiState())
     val uiState = _uiState.asStateFlow()
+
+    init {
+        _uiState.update {
+            it.copy(
+                citiesOptions = getMockCitiesForDropDownMenu
+            )
+        }
+    }
 
     @OptIn(ExperimentalUuidApi::class)
     fun onLoginClick(navigateToHomeScreen: () -> Unit) {

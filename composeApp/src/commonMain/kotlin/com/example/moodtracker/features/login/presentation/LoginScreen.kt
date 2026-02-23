@@ -44,16 +44,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.moodtracker.ui.components.MoodTrackerButton
 import com.example.moodtracker.ui.components.MoodTrackerTextField
+import com.example.moodtracker.ui.components.datePicker.MoodTrackerDatePickerDialog
+import com.example.moodtracker.ui.components.datePicker.getMoodTrackerDatePickerState
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextField
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextOption
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import moodtracker.composeapp.generated.resources.Res
 import moodtracker.composeapp.generated.resources.neutral_emotion
 import org.jetbrains.compose.resources.painterResource
-import kotlin.time.Clock
-import kotlin.time.Instant
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -104,25 +102,8 @@ fun LoginScreen(
         val keyboardController = LocalSoftwareKeyboardController.current
 
 
-        val datePickerState = rememberDatePickerState(
-            yearRange = 1900..uiState.value.currentDateTime.year,
-            selectableDates = object : SelectableDates {
-                val today = uiState.value.currentDateTime.date
-
-                override fun isSelectableDate(utcTimeMillis: Long): Boolean {
-                    val selectedDate = Instant
-                        .fromEpochMilliseconds(utcTimeMillis)
-                        .toLocalDateTime(TimeZone.currentSystemDefault())
-                        .date
-
-                    return selectedDate <= today
-                }
-
-                override fun isSelectableYear(year: Int): Boolean {
-                    return year <= today.year
-                }
-            }
-        )
+        val datePickerState =
+            getMoodTrackerDatePickerState(uiState.value.currentDateTime)
 
         Column(
             modifier = Modifier
@@ -224,42 +205,15 @@ fun LoginScreen(
                     }
 
                     if (uiState.value.visibleState == LoginUiState.VisibleState.DatePickerDialog) {
-                        DatePickerDialog(
-                            onDismissRequest = resetState,
-                            confirmButton = {
-                                TextButton(
-                                    onClick = {
-                                        onDateValueChange(datePickerState.selectedDateMillis)
-                                        resetState()
-                                    }
-                                ) {
-                                    Text("OK")
-                                }
-                            },
-                            colors = DatePickerDefaults.colors(
-                                containerColor = MaterialTheme.colorScheme.background
-                            )
-                        ) {
-                            DatePicker(
-                                state = datePickerState,
-                                colors = DatePickerDefaults.colors(
-                                    containerColor = MaterialTheme.colorScheme.background
-                                )
-                            )
-                        }
+                        MoodTrackerDatePickerDialog(
+                            onResetState = resetState,
+                            onDateValueChange = onDateValueChange,
+                            state = datePickerState
+                        )
                     }
                     MoodTrackerDropDownTextField(
                         value = uiState.value.city,
-                        options = listOf(
-                            MoodTrackerDropDownTextOption(
-                                id = "1",
-                                title = "Москва"
-                            ),
-                            MoodTrackerDropDownTextOption(
-                                id = "2",
-                                title = "Ростов-на-Дону"
-                            )
-                        ),
+                        options = uiState.value.citiesOptions,
                         isError = uiState.value.isCityError,
                         onOptionClick = onChangeCityClick,
                         modifier = Modifier.padding(horizontal = 24.dp),

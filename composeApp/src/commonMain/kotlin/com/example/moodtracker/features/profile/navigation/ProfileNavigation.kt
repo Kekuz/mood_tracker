@@ -23,7 +23,17 @@ fun NavGraphBuilder.profileScreen(navController: NavController) {
 
         ProfileScreen(
             uiState = uiState,
-            onDeleteProfileClick = viewModel::logout
+            onDeleteProfileClick = viewModel::logout,
+            onNameValueChange = viewModel::onNameChange,
+            onDateValueChange = viewModel::onBirthDateValueChange,
+            onChangeCityClick = viewModel::onCityChange,
+            showDatePickerDialog = viewModel::showDatePickDialog,
+            resetState = viewModel::resetState,
+            onConfirmNameChange = viewModel::onConfirmNameChange,
+            onConfirmCityChange = viewModel::onConfirmCityChange,
+            onNameFieldChangeClick = viewModel::onNameFieldChangeClick,
+            onCityFieldChangeClick = viewModel::onCityFieldChangeClick,
+            showConfirmDeletingProfileDialog = viewModel::showConfirmDeletingProfileDialog
         )
     }
 }

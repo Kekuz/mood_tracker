@@ -1,5 +1,6 @@
 package com.example.moodtracker.features.login.presentation
 
+import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextOption
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
@@ -9,7 +10,7 @@ data class LoginUiState(
     val name: String = "",
     val birthDate: String? = null,
     val city: String = "",
-    val isNameError: Boolean = false,
+    val citiesOptions: List<MoodTrackerDropDownTextOption> = emptyList(),    val isNameError: Boolean = false,
     val isBirthDateError: Boolean = false,
     val isCityError: Boolean = false,
     val currentDateTime: LocalDateTime =
