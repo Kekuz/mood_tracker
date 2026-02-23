@@ -129,7 +129,7 @@ fun ProfileScreen(
                         contentDescription = "profileAvatar",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
-                            .padding(bottom = 12.dp)
+                            .padding(bottom = 2.dp)
                             .clip(CircleShape)
                             .size(100.dp)
                             .background(MaterialTheme.colorScheme.surfaceVariant),
