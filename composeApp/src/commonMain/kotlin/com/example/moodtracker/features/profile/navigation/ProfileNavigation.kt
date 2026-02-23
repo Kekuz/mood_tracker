@@ -22,7 +22,8 @@ fun NavGraphBuilder.profileScreen(navController: NavController) {
         val uiState = viewModel.uiState.collectAsStateWithLifecycle()
 
         ProfileScreen(
-            uiState = uiState
+            uiState = uiState,
+            onDeleteProfileClick = viewModel::logout
         )
     }
 }

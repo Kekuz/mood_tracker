@@ -12,7 +12,8 @@ val loginModule = module {
     viewModelOf(::LoginViewModel)
     factory<AuthLocalDataSource> {
         AuthLocalDataSourceImpl(
-            dataStore = get()
+            dataStore = get(),
+            scope = get()
         )
     }
 

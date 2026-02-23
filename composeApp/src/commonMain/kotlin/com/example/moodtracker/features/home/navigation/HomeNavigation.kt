@@ -11,12 +11,12 @@ import kotlinx.serialization.Serializable
 import org.koin.compose.viewmodel.koinViewModel
 
 @Serializable
-object Home
+object HomeScreen
 
 fun NavGraphBuilder.homeScreen(
     fullScreenNavController: NavController,
 ) {
-    composable<Home> {
+    composable<HomeScreen> {
         val viewModel = koinViewModel<HomeViewModel>()
         val uiState = viewModel.uiState.collectAsStateWithLifecycle()
         HomeScreen(
@@ -27,7 +27,7 @@ fun NavGraphBuilder.homeScreen(
 }
 
 fun NavController.navigateToHomeScreen() {
-    navigate(Home) {
+    navigate(HomeScreen) {
         popUpTo(this@navigateToHomeScreen.graph.id) {
             inclusive = true
         }

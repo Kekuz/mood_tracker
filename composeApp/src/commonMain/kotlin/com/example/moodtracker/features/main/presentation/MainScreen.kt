@@ -26,7 +26,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -35,7 +34,6 @@ fun MainScreen(
     uiState: State<MainUiState>,
 ) {
     Scaffold(
-        modifier = Modifier,
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
@@ -43,19 +41,20 @@ fun MainScreen(
                     Row(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.LocationOn,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimary,
-                        )
+                        uiState.value.user?.city?.let {
+                            Icon(
+                                imageVector = Icons.Default.LocationOn,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimary,
+                            )
+                        }
                         Text(
-                            text = uiState.value.user?.city ?: "Укажите ваш город в профиле",
+                            text = uiState.value.user?.city ?: "",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.padding(start = 8.dp)
                         )
                     }
-
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary
@@ -99,7 +98,11 @@ fun MainScreen(
 private fun Preview() {
     MoodTrackerTheme {
         MainScreen(
-            uiState = mutableStateOf(MainUiState())
+            uiState = mutableStateOf(
+                MainUiState(
+                    visibleState = MainUiState.VisibleState.Idle
+                )
+            )
         )
     }
 }

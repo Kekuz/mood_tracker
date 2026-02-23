@@ -3,6 +3,7 @@ package com.example.moodtracker.features.login.data
 import com.example.moodtracker.features.login.data.datastore.AuthLocalDataSource
 import com.example.moodtracker.features.login.domain.UserProfileModel
 import com.example.moodtracker.features.login.domain.UserRepository
+import kotlinx.coroutines.flow.Flow
 
 class UserRepositoryImpl(
     private val dataSource: AuthLocalDataSource,
@@ -13,5 +14,13 @@ class UserRepositoryImpl(
 
     override suspend fun getUser(): UserProfileModel? {
         return dataSource.getUserProfileModel()
+    }
+
+    override suspend fun getUserFlow(): Flow<UserProfileModel?> {
+        return dataSource.getUserProfileModelFlow()
+    }
+
+    override suspend fun clearAllData(){
+        dataSource.clearAllData()
     }
 }

@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.moodtracker.features.login.domain.UserRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -16,8 +17,16 @@ class MainViewModel(
 
     init {
         viewModelScope.launch {
-            val user = userRepository.getUser()
-            _uiState.update { it.copy(user = user) }
+            userRepository.getUserFlow().onStart {
+                _uiState.update { it.copy(visibleState = MainUiState.VisibleState.Loading) }
+            }.collect { user ->
+                _uiState.update {
+                    it.copy(
+                        user = user,
+                        visibleState = MainUiState.VisibleState.Idle
+                    )
+                }
+            }
         }
     }
 }

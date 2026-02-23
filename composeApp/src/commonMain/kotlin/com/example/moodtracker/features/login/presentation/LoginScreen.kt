@@ -67,7 +67,6 @@ fun LoginScreen(
     resetState: () -> Unit,
 ) {
     Scaffold(
-        modifier = Modifier,
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(

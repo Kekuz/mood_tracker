@@ -1,6 +1,8 @@
 package com.example.moodtracker.features.home.presentation
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -30,6 +32,7 @@ fun HomeScreen(
                 navController = bottomBarController
             )
         },
+        contentWindowInsets = WindowInsets.navigationBars
     ) { paddingValues ->
         Box(
             modifier = Modifier

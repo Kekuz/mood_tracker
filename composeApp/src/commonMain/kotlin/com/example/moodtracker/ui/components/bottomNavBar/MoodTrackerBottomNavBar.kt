@@ -1,6 +1,7 @@
 package com.example.moodtracker.ui.components.bottomNavBar
 
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
@@ -23,7 +24,10 @@ fun MoodTrackerNavBar(
 
     val bottomNavItems = BottomNavItems.entries.toList()
 
-    NavigationBar(tonalElevation = 0.dp) {
+    NavigationBar(
+        tonalElevation = 0.dp,
+        containerColor = MaterialTheme.colorScheme.surface
+    ) {
         bottomNavItems.forEach { navItem ->
             NavigationBarItem(
                 selected = currentRoute == navItem.route,
