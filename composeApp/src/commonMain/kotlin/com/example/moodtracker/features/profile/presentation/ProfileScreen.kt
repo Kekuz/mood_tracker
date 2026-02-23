@@ -1,5 +1,6 @@
 package com.example.moodtracker.features.profile.presentation
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -10,22 +11,28 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -38,6 +45,9 @@ import com.example.moodtracker.ui.components.datePicker.getMoodTrackerDatePicker
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextField
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextOption
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
+import moodtracker.composeapp.generated.resources.Res
+import moodtracker.composeapp.generated.resources.neutral_emotion
+import org.jetbrains.compose.resources.painterResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -109,9 +119,33 @@ fun ProfileScreen(
 
                 Column(
                     verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .fillMaxSize()
                 ) {
+
+                    Image(//AsyncImage
+                        painter = painterResource(Res.drawable.neutral_emotion),
+                        contentDescription = "profileAvatar",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .padding(bottom = 12.dp)
+                            .clip(CircleShape)
+                            .size(100.dp)
+                            .background(MaterialTheme.colorScheme.surfaceVariant),
+                        //placeholder = painterResource(Res.drawable.ic_profile),
+                    )
+
+                    TextButton(
+                        onClick = { /* TODO сделать камера пикер */ },
+                        modifier = Modifier.padding(bottom = 42.dp)
+                    ) {
+                        Text(
+                            text = "Изменить аватар",
+                            color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                    }
 
                     MoodTrackerCard(
                         modifier = Modifier

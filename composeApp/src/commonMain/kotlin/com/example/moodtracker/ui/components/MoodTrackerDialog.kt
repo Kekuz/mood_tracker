@@ -39,8 +39,7 @@ fun MoodTrackerDialog(
                         .clickable { onClickConfirm() }
                         .padding(all = 8.dp),
                     text = it,
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.W500,
+                    style = MaterialTheme.typography.titleSmall,
                     color = if (redConfirmButton){
                         MaterialTheme.colorScheme.error
                     }else{
@@ -57,8 +56,7 @@ fun MoodTrackerDialog(
                         .clickable { onClickDismiss() }
                         .padding(all = 8.dp),
                     text = it,
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.W500,
+                    style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
             }
@@ -66,8 +64,7 @@ fun MoodTrackerDialog(
         title = {
             Text(
                 text = title,
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Normal,
+                style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center
             )
