@@ -10,6 +10,7 @@ data class MainUiState(
     val today: LocalDate = getToday(),
     val emotionDateRelations: Map<LocalDate, Emotion> = emptyMap(),
     val visibleState: VisibleState = VisibleState.Loading,
+    val fillingsTextFieldValue: String = "",
     val chosenEmotion: Emotion? = null,
 ) {
     enum class VisibleState {

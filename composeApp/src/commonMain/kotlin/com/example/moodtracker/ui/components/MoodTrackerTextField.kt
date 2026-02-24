@@ -27,6 +27,7 @@ fun MoodTrackerTextField(
     singleLine: Boolean = true,
     readOnly: Boolean = false,
     trailingIcon: @Composable (() -> Unit)? = null,
+    leadingIcon: @Composable (() -> Unit)? = null,
 ) {
     OutlinedTextField(
         value = value,
@@ -72,6 +73,7 @@ fun MoodTrackerTextField(
                 )
             }
         },
+        leadingIcon = leadingIcon
     )
 }
 

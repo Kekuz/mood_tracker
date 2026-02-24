@@ -1,17 +1,22 @@
 package com.example.moodtracker.features.main.presentation
 
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -24,15 +29,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.moodtracker.features.main.domain.Emotion
 import com.example.moodtracker.features.main.presentation.components.EmotionChooser
 import com.example.moodtracker.features.main.presentation.components.MoodTrackerWeekPager
+import com.example.moodtracker.ui.components.MoodTrackerTextField
 import com.example.moodtracker.ui.components.TopBarBottom
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 import moodtracker.composeapp.generated.resources.Res
 import moodtracker.composeapp.generated.resources.ic_location
+import moodtracker.composeapp.generated.resources.ic_sparkles
 import org.jetbrains.compose.resources.painterResource
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,6 +49,8 @@ fun MainScreen(
     uiState: State<MainUiState>,
     onCurrentDateClick: () -> Unit,
     onTodayEmotionChooseClick: (Emotion) -> Unit,
+    onFillingValueChange: (String) -> Unit,
+    onSaveEmotionsClick: () -> Unit,
 ) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -93,22 +103,59 @@ fun MainScreen(
                 onCurrentDateClick = onCurrentDateClick,
                 emotionDateRelations = uiState.value.emotionDateRelations
             )
-            Column(
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = "Главный экран"
-                )
-                Text(
-                    text = "${uiState.value.user?.name ?: ""} ${uiState.value.user?.birthDate ?: ""}"
-                )
-            }
+
+
+
+            Text(
+                text = "Mood на сегодня",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp)
+                    .padding(bottom = 4.dp),
+                textAlign = TextAlign.Center
+            )
             EmotionChooser(
-                modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+                modifier = Modifier.fillMaxWidth(),
                 onChooseClick = onTodayEmotionChooseClick,
                 currentChosenEmotion = uiState.value.chosenEmotion
+            )
+            MoodTrackerTextField(
+                modifier = Modifier
+                    .padding(horizontal = 24.dp),
+                labelText = "Как вы себя чувствуете?",
+                value = uiState.value.fillingsTextFieldValue,
+                onValueChange = onFillingValueChange,
+                trailingIcon = {
+                    IconButton(
+                        onClick = onSaveEmotionsClick
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.Send,
+                            contentDescription = "send",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                },
+                leadingIcon = {
+                    Icon(
+                        painter = painterResource(Res.drawable.ic_sparkles),
+                        contentDescription = "send",
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .size(24.dp)
+                    )
+                },
+            )
+            Text(
+                text = "ИИ проанализирует ваше состояние и даст советы",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.outline,
+                modifier = Modifier.fillMaxWidth( ).padding(horizontal = 24.dp),
+                textAlign = TextAlign.Center
+            )
+            Spacer(
+                modifier = Modifier.height(16.dp)
             )
         }
     }
@@ -126,6 +173,8 @@ private fun Preview() {
             ),
             onCurrentDateClick = {},
             onTodayEmotionChooseClick = {},
+            onFillingValueChange = {},
+            onSaveEmotionsClick = {}
         )
     }
 }

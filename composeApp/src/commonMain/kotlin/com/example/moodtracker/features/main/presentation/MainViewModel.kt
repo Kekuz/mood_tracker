@@ -47,4 +47,16 @@ class MainViewModel(
             )
         }
     }
+
+    fun onFillingValueChange(value: String){
+        _uiState.update {
+            it.copy(
+                fillingsTextFieldValue = value
+            )
+        }
+    }
+
+    fun onSaveEmotionsClick(){
+        // TODO логика сохранения
+    }
 }
