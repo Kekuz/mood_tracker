@@ -51,6 +51,7 @@ import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDo
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextOption
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 import moodtracker.composeapp.generated.resources.Res
+import moodtracker.composeapp.generated.resources.logo
 import moodtracker.composeapp.generated.resources.neutral_emotion
 import org.jetbrains.compose.resources.painterResource
 
@@ -149,15 +150,15 @@ fun LoginScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 22.dp)
+                            .padding(vertical = 16.dp)
                     ) {
                         Spacer(modifier = Modifier.weight(1f))
                         Box(
-                            modifier = Modifier.weight(2f),
+                            modifier = Modifier.weight(0.8f),
                             contentAlignment = Alignment.Center
                         ) {
                             Image(
-                                painter = painterResource(Res.drawable.neutral_emotion),
+                                painter = painterResource(Res.drawable.logo),
                                 contentDescription = "logo",
                             )
                         }

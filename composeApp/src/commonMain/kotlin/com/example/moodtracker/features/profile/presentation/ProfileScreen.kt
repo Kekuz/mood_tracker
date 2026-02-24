@@ -44,6 +44,7 @@ import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDo
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextOption
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 import moodtracker.composeapp.generated.resources.Res
+import moodtracker.composeapp.generated.resources.logo
 import moodtracker.composeapp.generated.resources.neutral_emotion
 import org.jetbrains.compose.resources.painterResource
 
@@ -112,14 +113,15 @@ fun ProfileScreen(
                 ) {
 
                     Image(//AsyncImage
-                        painter = painterResource(Res.drawable.neutral_emotion),
+                        painter = painterResource(Res.drawable.logo),
                         contentDescription = "profileAvatar",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .padding(bottom = 2.dp)
                             .clip(CircleShape)
                             .size(100.dp)
-                            .background(MaterialTheme.colorScheme.surfaceVariant),
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                            .padding(12.dp),
                         //placeholder = painterResource(Res.drawable.ic_profile),
                     )
 
