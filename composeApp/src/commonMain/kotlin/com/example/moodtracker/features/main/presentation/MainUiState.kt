@@ -1,10 +1,16 @@
 package com.example.moodtracker.features.main.presentation
 
+import com.example.moodtracker.core.getToday
 import com.example.moodtracker.features.login.domain.UserProfileModel
+import com.example.moodtracker.features.main.domain.Emotion
+import kotlinx.datetime.LocalDate
 
 data class MainUiState(
     val user: UserProfileModel? = null,
+    val today: LocalDate = getToday(),
+    val emotionDateRelations: Map<LocalDate, Emotion> = emptyMap(),
     val visibleState: VisibleState = VisibleState.Loading,
+    val chosenEmotion: Emotion? = null,
 ) {
     enum class VisibleState {
         Idle,

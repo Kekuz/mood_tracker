@@ -4,20 +4,17 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -37,9 +34,10 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.moodtracker.ui.components.MoodTrackerButton
-import com.example.moodtracker.ui.components.MoodTrackerCard
+import com.example.moodtracker.ui.components.MoodTrackerCardElement
 import com.example.moodtracker.ui.components.MoodTrackerDialog
 import com.example.moodtracker.ui.components.MoodTrackerTextField
+import com.example.moodtracker.ui.components.TopBarBottom
 import com.example.moodtracker.ui.components.datePicker.MoodTrackerDatePickerDialog
 import com.example.moodtracker.ui.components.datePicker.getMoodTrackerDatePickerState
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextField
@@ -82,6 +80,7 @@ fun ProfileScreen(
                 )
             )
         },
+        contentWindowInsets = WindowInsets()
     ) { innerPadding ->
         val scrollState = rememberScrollState()
         val keyboardController = LocalSoftwareKeyboardController.current
@@ -103,19 +102,7 @@ fun ProfileScreen(
                 .imePadding()
         ) {
             Column {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(24.dp)
-                        .background(MaterialTheme.colorScheme.primary)
-                        .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .background(color = MaterialTheme.colorScheme.background)
-                            .fillMaxSize()
-                    ) {}
-                }
+                TopBarBottom()
 
                 Column(
                     verticalArrangement = Arrangement.Center,
@@ -147,7 +134,7 @@ fun ProfileScreen(
                         )
                     }
 
-                    MoodTrackerCard(
+                    MoodTrackerCardElement(
                         modifier = Modifier
                             .padding(horizontal = 24.dp)
                             .padding(bottom = 12.dp),
@@ -172,7 +159,7 @@ fun ProfileScreen(
                         }
                     }
 
-                    MoodTrackerCard(
+                    MoodTrackerCardElement(
                         modifier = Modifier
                             .padding(horizontal = 24.dp)
                             .padding(bottom = 12.dp),
@@ -191,7 +178,7 @@ fun ProfileScreen(
                             state = datePickerState
                         )
                     }
-                    MoodTrackerCard(
+                    MoodTrackerCardElement(
                         value = uiState.value.city ?: "",
                         onClick = onCityFieldChangeClick,
                         modifier = Modifier

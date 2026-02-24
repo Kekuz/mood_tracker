@@ -1,6 +1,7 @@
 package com.example.moodtracker.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -11,27 +12,23 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 
 @Composable
-fun MoodTrackerCard(
+fun MoodTrackerCardElement(
     modifier: Modifier = Modifier,
     title: String,
     value: String,
     onClick: (() -> Unit)? = null,
 ) {
     if (onClick == null) {
-        Card(
-            modifier = modifier,
-            elevation = CardDefaults.elevatedCardElevation(
-                defaultElevation = 4.dp
-            ),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
-            )
+        MoodTrackerCard(
+            modifier = modifier
         ) {
             CardBody(
                 title = title,
@@ -39,15 +36,9 @@ fun MoodTrackerCard(
             )
         }
     } else {
-        Card(
-            onClick = onClick,
+        MoodTrackerCard(
             modifier = modifier,
-            elevation = CardDefaults.elevatedCardElevation(
-                defaultElevation = 4.dp
-            ),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
-            )
+            onClick = onClick,
         ) {
             CardBody(
                 title = title,
@@ -61,7 +52,7 @@ fun MoodTrackerCard(
 private fun CardBody(
     title: String,
     value: String,
-){
+) {
     Row(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
@@ -87,10 +78,48 @@ private fun CardBody(
 }
 
 @Composable
+fun MoodTrackerCard(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    shape: Shape = CardDefaults.shape,
+    containerColor: Color = MaterialTheme.colorScheme.surface,
+    content: @Composable (ColumnScope.() -> Unit)
+) {
+    if (onClick == null) {
+        Card(
+            shape = shape,
+            modifier = modifier,
+            elevation = CardDefaults.elevatedCardElevation(
+                defaultElevation = 4.dp
+            ),
+            colors = CardDefaults.cardColors(
+                containerColor = containerColor
+            )
+        ) {
+            content()
+        }
+    } else {
+        Card(
+            shape = shape,
+            onClick = onClick,
+            modifier = modifier,
+            elevation = CardDefaults.elevatedCardElevation(
+                defaultElevation = 4.dp
+            ),
+            colors = CardDefaults.cardColors(
+                containerColor = containerColor
+            )
+        ) {
+            content()
+        }
+    }
+}
+
+@Composable
 @Preview
 private fun Preview() {
     MoodTrackerTheme {
-        MoodTrackerCard(
+        MoodTrackerCardElement(
             title = "Имя",
             value = "Пепе",
             onClick = {},

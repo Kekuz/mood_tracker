@@ -3,6 +3,7 @@ package com.example.moodtracker.features.main.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.moodtracker.features.login.domain.UserRepository
+import com.example.moodtracker.features.main.domain.Emotion
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.onStart
@@ -27,6 +28,23 @@ class MainViewModel(
                     )
                 }
             }
+        }
+        _uiState.update {
+            it.copy(
+                emotionDateRelations = mockEmotionDateRelationsMap
+            )
+        }
+    }
+
+    fun onCurrentDateClick(){
+        // TODO
+    }
+
+    fun onTodayEmotionChooseClick(emotion: Emotion){
+        _uiState.update {
+            it.copy(
+                chosenEmotion = emotion
+            )
         }
     }
 }

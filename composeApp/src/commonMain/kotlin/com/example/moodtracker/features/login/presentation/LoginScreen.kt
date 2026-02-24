@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.moodtracker.ui.components.MoodTrackerButton
 import com.example.moodtracker.ui.components.MoodTrackerTextField
+import com.example.moodtracker.ui.components.TopBarBottom
 import com.example.moodtracker.ui.components.datePicker.MoodTrackerDatePickerDialog
 import com.example.moodtracker.ui.components.datePicker.getMoodTrackerDatePickerState
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextField
@@ -118,19 +119,7 @@ fun LoginScreen(
                 .imePadding()
         ) {
             Column {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(24.dp)
-                        .background(MaterialTheme.colorScheme.primary)
-                        .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .background(color = MaterialTheme.colorScheme.background)
-                            .fillMaxSize()
-                    ) {}
-                }
+                TopBarBottom()
                 Text(
                     text = "Добро пожаловать в",
                     style = MaterialTheme.typography.titleLarge,

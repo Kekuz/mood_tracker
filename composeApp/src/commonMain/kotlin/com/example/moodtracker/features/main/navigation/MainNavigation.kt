@@ -22,7 +22,9 @@ fun NavGraphBuilder.mainScreen(navController: NavController) {
         val uiState = viewModel.uiState.collectAsStateWithLifecycle()
 
         MainScreen(
-            uiState = uiState
+            uiState = uiState,
+            onCurrentDateClick = viewModel::onCurrentDateClick,
+            onTodayEmotionChooseClick = viewModel::onTodayEmotionChooseClick
         )
     }
 }
