@@ -9,9 +9,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -33,8 +35,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.moodtracker.features.main.domain.Emotion
+import com.example.moodtracker.features.main.domain.TemperatureMeasure
 import com.example.moodtracker.features.main.presentation.components.EmotionChooser
 import com.example.moodtracker.features.main.presentation.components.MoodTrackerWeekPager
+import com.example.moodtracker.features.main.presentation.components.WeatherBlock
+import com.example.moodtracker.features.main.presentation.components.WeatherBlockWithCharacter
 import com.example.moodtracker.ui.components.MoodTrackerTextField
 import com.example.moodtracker.ui.components.TopBarBottom
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
@@ -89,7 +94,7 @@ fun MainScreen(
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
-                //.verticalScroll(scrollState)
+                .verticalScroll(scrollState)
                 .pointerInput(Unit) {
                     detectTapGestures(onTap = {
                         keyboardController?.hide()
@@ -103,20 +108,39 @@ fun MainScreen(
                 onCurrentDateClick = onCurrentDateClick,
                 emotionDateRelations = uiState.value.emotionDateRelations
             )
-
-
-
+            WeatherBlockWithCharacter(
+                weatherFeelsLike = "-15",
+                weatherTemp = "-10",
+                weatherDescription = "Снег",
+                iconName = "10d",
+                characterMood = Emotion.NEUTRAL,
+                temperatureMeasure = TemperatureMeasure.CELSIUS,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 16.dp)
+                    .padding(horizontal = 16.dp)
+                    .padding(top = 10.dp)
+            )
+            WeatherBlock(
+                modifier = Modifier
+                    .padding(bottom = 16.dp)
+                    .padding(horizontal = 16.dp),
+                pressure = "1013",
+                humidity = "97",
+                visibility = "1013",
+            )
             Text(
                 text = "Mood на сегодня",
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp)
-                    .padding(bottom = 4.dp),
+                    .padding(bottom = 8.dp),
                 textAlign = TextAlign.Center
             )
+
             EmotionChooser(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
                 onChooseClick = onTodayEmotionChooseClick,
                 currentChosenEmotion = uiState.value.chosenEmotion
             )
@@ -151,7 +175,10 @@ fun MainScreen(
                 text = "ИИ проанализирует ваше состояние и даст советы",
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.outline,
-                modifier = Modifier.fillMaxWidth( ).padding(horizontal = 24.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp)
+                    .offset(y = (-10).dp),
                 textAlign = TextAlign.Center
             )
             Spacer(

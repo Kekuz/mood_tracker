@@ -45,7 +45,6 @@ import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDo
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 import moodtracker.composeapp.generated.resources.Res
 import moodtracker.composeapp.generated.resources.logo
-import moodtracker.composeapp.generated.resources.neutral_emotion
 import org.jetbrains.compose.resources.painterResource
 
 @OptIn(ExperimentalMaterial3Api::class)
