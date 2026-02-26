@@ -2,6 +2,7 @@ package com.example.moodtracker.features.main.data.network
 
 import com.example.moodtracker.core.ApiConfig
 import com.example.moodtracker.features.main.domain.Measurement
+import com.example.moodtracker.features.main.domain.WeatherModel
 import com.example.moodtracker.features.main.domain.WeatherNetworkRepository
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -15,7 +16,7 @@ class WeatherNetworkRepositoryImpl(
     override suspend fun getWeatherForecast(
         city: String,
         measure: Measurement,
-    ): WeatherForecastResponse {
+    ): WeatherModel {
         val response = client.get(ApiConfig.baseUrl) {
             url {
                 parameters.append("q", "$city,ru")
@@ -29,6 +30,6 @@ class WeatherNetworkRepositoryImpl(
             throw Exception("HTTP error: ${response.status}")
         }
 
-        return response.body<WeatherForecastResponse>()
+        return response.body<WeatherForecastResponse>().toWeatherModel()
     }
 }

@@ -2,21 +2,21 @@ package com.example.moodtracker.features.main.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.moodtracker.core.getToday
 import com.example.moodtracker.features.login.domain.UserRepository
 import com.example.moodtracker.features.main.domain.Emotion
 import com.example.moodtracker.features.main.domain.Measurement
-import com.example.moodtracker.features.main.domain.WeatherNetworkRepository
-import com.example.moodtracker.features.main.presentation.models.WeatherUiModel
+import com.example.moodtracker.features.main.domain.WeatherRepository
+import com.example.moodtracker.features.main.presentation.models.toWeatherUiModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 
 class MainViewModel(
     private val userRepository: UserRepository,
-    private val weatherNetworkRepository: WeatherNetworkRepository,
+    private val weatherRepository: WeatherRepository
 ) : ViewModel() {
     private val _uiState: MutableStateFlow<MainUiState> = MutableStateFlow(MainUiState())
     val uiState = _uiState.asStateFlow()
@@ -24,6 +24,7 @@ class MainViewModel(
     init {
         observeUser()
         setMockData()
+        observeWeather()
     }
 
     private fun setMockData() {
@@ -60,42 +61,37 @@ class MainViewModel(
 
     private fun loadWeather(userCity: String?) {
         viewModelScope.launch {
-            _uiState.update {
-                it.copy(visibleState = MainUiState.VisibleState.Loading)
+            userCity?.let {
+                weatherRepository.saveWeatherFromNetwork(
+                    city = userCity,
+                    //TODO: сделать выбор единиц измерения
+                    measurement = Measurement.METRIC,
+                )
             }
-            userCity?.let { city ->
-                try {
-                    val response = weatherNetworkRepository.getWeatherForecast(
-                        city = city,
-                        measure = Measurement.METRIC
+        }
+    }
+
+    private fun observeWeather() {
+        viewModelScope.launch {
+            weatherRepository.getWeather(getToday().toString()).onStart {
+                _uiState.update {
+                    it.copy(
+                        visibleState = MainUiState.VisibleState.Loading
                     )
-                    val weather = response?.weather?.firstOrNull()
-
-                    _uiState.update { state ->
-                        state.copy(
-                            weatherUiModel = WeatherUiModel(
-                                weatherFeelsLike =
-                                    response?.main?.feelsLike?.roundToInt()?.toString(),
-                                weatherTemp =
-                                    response?.main?.temp?.roundToInt()?.toString(),
-                                weatherDescription =
-                                    weather?.description?.replaceFirstChar { char ->
-                                        char.uppercase()
-                                    },
-                                iconName = weather?.icon,
-                                pressure = response?.main?.pressure?.toString(),
-                                humidity = response?.main?.humidity?.toString(),
-                                visibility = response?.visibility?.toString(),
-                            )
+                }
+            }.collect { weather ->
+                weather?.let {
+                    _uiState.update {
+                        it.copy(
+                            weatherUiModel = weather.toWeatherUiModel(),
                         )
                     }
+                }
 
-                } catch (_: Exception) {
-                    _uiState.update { state ->
-                        state.copy(
-                            visibleState = MainUiState.VisibleState.Idle,
-                        )
-                    }
+                _uiState.update {
+                    it.copy(
+                        visibleState = MainUiState.VisibleState.Idle
+                    )
                 }
             }
         }
