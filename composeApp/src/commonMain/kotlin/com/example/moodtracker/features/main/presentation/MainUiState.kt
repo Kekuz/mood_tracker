@@ -3,10 +3,12 @@ package com.example.moodtracker.features.main.presentation
 import com.example.moodtracker.core.getToday
 import com.example.moodtracker.features.login.domain.UserProfileModel
 import com.example.moodtracker.features.main.domain.Emotion
+import com.example.moodtracker.features.main.presentation.models.WeatherUiModel
 import kotlinx.datetime.LocalDate
 
 data class MainUiState(
     val user: UserProfileModel? = null,
+    val weatherUiModel: WeatherUiModel = WeatherUiModel(),
     val today: LocalDate = getToday(),
     val emotionDateRelations: Map<LocalDate, Emotion> = emptyMap(),
     val visibleState: VisibleState = VisibleState.Loading,

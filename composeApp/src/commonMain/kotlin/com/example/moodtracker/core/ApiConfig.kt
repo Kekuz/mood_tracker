@@ -2,6 +2,7 @@ package com.example.moodtracker.core
 
 
 object ApiConfig {
+    val baseUrl = "https://api.openweathermap.org/data/2.5/weather"
     object Timeouts {
         const val CONNECT_TIMEOUT = 15_000L
         const val READ_TIMEOUT = 15_000L

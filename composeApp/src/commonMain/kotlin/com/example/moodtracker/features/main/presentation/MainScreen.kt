@@ -1,6 +1,8 @@
 package com.example.moodtracker.features.main.presentation
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,6 +18,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -29,6 +32,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.style.TextAlign
@@ -90,6 +94,18 @@ fun MainScreen(
         val scrollState = rememberScrollState()
         val keyboardController = LocalSoftwareKeyboardController.current
 
+        if (uiState.value.visibleState == MainUiState.VisibleState.Loading){
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Transparent),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+            }
+            return@Scaffold
+        }
+
         Column(
             modifier = Modifier
                 .padding(innerPadding)
@@ -109,10 +125,10 @@ fun MainScreen(
                 emotionDateRelations = uiState.value.emotionDateRelations
             )
             WeatherBlockWithCharacter(
-                weatherFeelsLike = "-15",
-                weatherTemp = "-10",
-                weatherDescription = "Снег",
-                iconName = "10d",
+                weatherFeelsLike = uiState.value.weatherUiModel.weatherFeelsLike ?: "",
+                weatherTemp = uiState.value.weatherUiModel.weatherTemp ?: "",
+                weatherDescription = uiState.value.weatherUiModel.weatherDescription ?: "",
+                iconName = uiState.value.weatherUiModel.iconName ?: "",
                 characterMood = Emotion.NEUTRAL,
                 temperatureMeasure = TemperatureMeasure.CELSIUS,
                 modifier = Modifier
@@ -125,9 +141,9 @@ fun MainScreen(
                 modifier = Modifier
                     .padding(bottom = 16.dp)
                     .padding(horizontal = 16.dp),
-                pressure = "1013",
-                humidity = "97",
-                visibility = "1013",
+                pressure = uiState.value.weatherUiModel.pressure ?: "",
+                humidity = uiState.value.weatherUiModel.humidity ?: "",
+                visibility = uiState.value.weatherUiModel.visibility ?: "",
             )
             Text(
                 text = "Mood на сегодня",
