@@ -44,10 +44,13 @@ class MainViewModel(
             emotionRepository.getAllEmotions().onStart {
                 _uiState.update { it.copy(visibleState = MainUiState.VisibleState.Loading) }
             }.collect { emotions ->
-                val motionDateRelations = emotions.associate { it.date to it.emotion }
+                val emotionDateRelations = emotions.associate { it.date to it.emotion }
+                val todayEmotion = emotionDateRelations[getToday()]
+
                 _uiState.update {
                     it.copy(
-                        emotionDateRelations = motionDateRelations
+                        emotionDateRelations = emotionDateRelations,
+                        chosenEmotion = todayEmotion
                     )
                 }
             }

@@ -42,6 +42,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.moodtracker.core.getToday
 import com.example.moodtracker.features.main.domain.Emotion
 import com.example.moodtracker.features.main.domain.TemperatureMeasure
 import com.example.moodtracker.features.main.presentation.components.EmotionChooser
@@ -51,10 +52,13 @@ import com.example.moodtracker.features.main.presentation.components.WeatherBloc
 import com.example.moodtracker.ui.components.MoodTrackerTextField
 import com.example.moodtracker.ui.components.TopBarBottom
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
+import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.minus
 import moodtracker.composeapp.generated.resources.Res
 import moodtracker.composeapp.generated.resources.ic_location
 import moodtracker.composeapp.generated.resources.ic_sparkles
 import org.jetbrains.compose.resources.painterResource
+import kotlin.time.Duration.Companion.days
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -134,7 +138,10 @@ fun MainScreen(
                 weatherTemp = uiState.value.weatherUiModel.weatherTemp ?: "",
                 weatherDescription = uiState.value.weatherUiModel.weatherDescription ?: "",
                 iconName = uiState.value.weatherUiModel.iconName ?: "",
-                characterMood = Emotion.NEUTRAL,
+                characterMood = uiState.value.chosenEmotion
+                    ?: (uiState.value.emotionDateRelations[getToday().minus(DatePeriod(days = 1))]
+                        ?: Emotion.NEUTRAL),
+                //todo поменять, когда будет сделано
                 temperatureMeasure = TemperatureMeasure.CELSIUS,
                 modifier = Modifier
                     .fillMaxWidth()
