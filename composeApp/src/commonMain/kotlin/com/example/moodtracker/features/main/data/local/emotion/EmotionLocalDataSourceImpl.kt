@@ -21,6 +21,12 @@ class EmotionLocalDataSourceImpl(
         }
     }
 
+    override suspend fun upsertEmotions(list: List<EmotionModel>) =
+        dao.upsertEmotions(list.toEmotionModelList())
+
     override fun getEmotion(date: LocalDate) =
         dao.getEmotion(date.toString()).map { it?.toEmotionModel() }
+
+    override fun getAllEmotions() =
+        dao.getAllEmotions().map { it.toEmotionListModel() }
 }

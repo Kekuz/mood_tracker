@@ -7,4 +7,6 @@ interface EmotionLocalDataSource {
 
     fun getEmotion(date: LocalDate): Flow<EmotionModel?>
     suspend fun upsertEmotion(model: EmotionModel)
+    fun getAllEmotions(): Flow<List<EmotionModel>>
+    suspend fun upsertEmotions(list: List<EmotionModel>)
 }

@@ -22,4 +22,10 @@ class EmotionRepositoryImpl(
 
     override fun getEmotion(date: LocalDate): Flow<EmotionModel?> =
         localDataSourceImpl.getEmotion(date)
+
+    override fun getAllEmotions(): Flow<List<EmotionModel>> =
+        localDataSourceImpl.getAllEmotions()
+
+    override suspend fun upsertEmotions(list: List<EmotionModel>) =
+        localDataSourceImpl.upsertEmotions(list)
 }
