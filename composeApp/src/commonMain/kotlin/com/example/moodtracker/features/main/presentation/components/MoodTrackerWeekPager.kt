@@ -17,12 +17,12 @@ import com.example.moodtracker.core.nameRus
 import com.example.moodtracker.core.shortNameRus
 import com.example.moodtracker.core.startOfWeek
 import com.example.moodtracker.features.main.domain.Emotion
-import com.example.moodtracker.features.main.presentation.mockEmotionDateRelationsMap
 import com.example.moodtracker.ui.components.MoodTrackerCard
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 
 @Composable
@@ -164,7 +164,10 @@ private fun Preview() {
     MoodTrackerTheme {
         MoodTrackerWeekPager(
             today = getToday(),
-            emotionDateRelations = mockEmotionDateRelationsMap,
+            emotionDateRelations = mapOf(
+                getToday().minus(DatePeriod(days = 1)) to Emotion.HAPPINESS,
+                getToday().minus(DatePeriod(days = 2)) to Emotion.ANGER
+            ),
             onCurrentDateClick = {}
         )
     }

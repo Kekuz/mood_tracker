@@ -12,4 +12,10 @@ interface EmotionDao {
 
     @Query("SELECT * FROM emotion WHERE date = :date")
     fun getEmotion(date: String): Flow<EmotionDbModel?>
+
+    @Query("SELECT * FROM emotion")
+    fun getAllEmotions(): Flow<List<EmotionDbModel>>
+
+    @Upsert
+    suspend fun upsertEmotions(emotions: List<EmotionDbModel>)
 }

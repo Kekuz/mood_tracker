@@ -25,6 +25,8 @@ fun EmotionDbModel.toEmotionModel() = EmotionModel(
     date = date,
 )
 
+fun List<EmotionDbModel>.toEmotionListModel() = map { it.toEmotionModel() }
+
 @OptIn(ExperimentalUuidApi::class)
 fun EmotionModel.toEmotionModel() = EmotionDbModel(
     id = Uuid.random().toString(),
@@ -32,3 +34,5 @@ fun EmotionModel.toEmotionModel() = EmotionDbModel(
     fillings = fillings,
     date = date,
 )
+
+fun List<EmotionModel>.toEmotionModelList() = map { it.toEmotionModel() }

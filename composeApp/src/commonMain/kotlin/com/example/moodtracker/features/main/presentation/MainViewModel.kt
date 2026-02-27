@@ -27,25 +27,29 @@ class MainViewModel(
 
     init {
         observeUser()
-        setMockData()
+        //addMockEmotionCalendarData()
         observeWeather()
         observeEmotions()
     }
 
-    private fun setMockData() {
-        _uiState.update {
-            it.copy(
-                emotionDateRelations = mockEmotionDateRelationsMap
-            )
+    // Load mockup data
+    private fun addMockEmotionCalendarData() {
+        viewModelScope.launch {
+            emotionRepository.upsertEmotions(mockEmotionModels)
         }
     }
 
     private fun observeEmotions() {
         viewModelScope.launch {
-            emotionRepository.getEmotion(getToday()).onStart {
+            emotionRepository.getAllEmotions().onStart {
                 _uiState.update { it.copy(visibleState = MainUiState.VisibleState.Loading) }
-            }.collect {
-
+            }.collect { emotions ->
+                val motionDateRelations = emotions.associate { it.date to it.emotion }
+                _uiState.update {
+                    it.copy(
+                        emotionDateRelations = motionDateRelations
+                    )
+                }
             }
         }
     }
@@ -137,7 +141,7 @@ class MainViewModel(
             val state = uiState.value
             if (state.chosenEmotion == null || state.fillingsTextFieldValue.isBlank()) {
                 // TODO сделать реакцию на ошибку
-                Logger.d {"Saving emotions error, chosen emotion or fillings are not exist"}
+                Logger.d { "Saving emotions error, chosen emotion or fillings are not exist" }
             } else {
                 val emotionModel = EmotionModel(
                     emotion = state.chosenEmotion,
