@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
@@ -34,7 +36,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -59,7 +63,7 @@ fun MainScreen(
     onCurrentDateClick: () -> Unit,
     onTodayEmotionChooseClick: (Emotion) -> Unit,
     onFillingValueChange: (String) -> Unit,
-    onSaveEmotionsClick: () -> Unit,
+    onSaveEmotionsClick: (() -> Unit) -> Unit,
 ) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -93,8 +97,9 @@ fun MainScreen(
     ) { innerPadding ->
         val scrollState = rememberScrollState()
         val keyboardController = LocalSoftwareKeyboardController.current
+        val focusManager = LocalFocusManager.current
 
-        if (uiState.value.visibleState == MainUiState.VisibleState.Loading){
+        if (uiState.value.visibleState == MainUiState.VisibleState.Loading) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -166,9 +171,22 @@ fun MainScreen(
                 labelText = "Как вы себя чувствуете?",
                 value = uiState.value.fillingsTextFieldValue,
                 onValueChange = onFillingValueChange,
+                keyboardActions = KeyboardActions(
+                    onDone = {
+                        focusManager.clearFocus()
+                    }
+                ),
+                keyboardOptions = KeyboardOptions.Default.copy(
+                    imeAction = ImeAction.Done
+                ),
                 trailingIcon = {
                     IconButton(
-                        onClick = onSaveEmotionsClick
+                        onClick = {
+                            onSaveEmotionsClick {
+                                keyboardController?.hide()
+                                focusManager.clearFocus()
+                            }
+                        }
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.Send,

@@ -2,6 +2,8 @@ package com.example.moodtracker.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Icon
@@ -28,9 +30,13 @@ fun MoodTrackerTextField(
     readOnly: Boolean = false,
     trailingIcon: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
 ) {
     OutlinedTextField(
         value = value,
+        keyboardActions = keyboardActions,
+        keyboardOptions = keyboardOptions,
         singleLine = singleLine,
         enabled = enabled,
         onValueChange = onValueChange,
@@ -41,7 +47,7 @@ fun MoodTrackerTextField(
             unfocusedBorderColor = MaterialTheme.colorScheme.outline,
             focusedBorderColor = MaterialTheme.colorScheme.primary,
 
-        ),
+            ),
         label = {
             labelText?.let {
                 Text(

@@ -1,0 +1,15 @@
+package com.example.moodtracker.features.main.data.local.emotion
+
+import androidx.room.Dao
+import androidx.room.Query
+import androidx.room.Upsert
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface EmotionDao {
+    @Upsert
+    suspend fun saveEmotion(model: EmotionDbModel)
+
+    @Query("SELECT * FROM emotion WHERE date = :date")
+    fun getEmotion(date: String): Flow<EmotionDbModel?>
+}

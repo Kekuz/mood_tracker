@@ -2,17 +2,18 @@ package com.example.moodtracker.features.main.data
 
 import co.touchlab.kermit.Logger
 import com.example.moodtracker.features.main.domain.Measurement
-import com.example.moodtracker.features.main.domain.WeatherDataLocalDataSource
+import com.example.moodtracker.features.main.domain.WeatherLocalDataSource
 import com.example.moodtracker.features.main.domain.WeatherModel
 import com.example.moodtracker.features.main.domain.WeatherNetworkRepository
 import com.example.moodtracker.features.main.domain.WeatherRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.datetime.LocalDate
 
 class WeatherRepositoryImpl(
-    private val weatherDataLocalDataSource: WeatherDataLocalDataSource,
+    private val weatherLocalDataSource: WeatherLocalDataSource,
     private val weatherNetworkRepository: WeatherNetworkRepository,
 ) : WeatherRepository {
-    override suspend fun saveWeatherFromNetwork(
+    override suspend fun upsertWeatherFromNetwork(
         city: String,
         measurement: Measurement,
     ) {
@@ -21,12 +22,12 @@ class WeatherRepositoryImpl(
                 city = city,
                 measure = measurement,
             )
-            weatherDataLocalDataSource.saveWeather(weatherResult)
+            weatherLocalDataSource.upsertWeather(weatherResult)
         } catch (e: Exception) {
             Logger.e(e) { "Network error ${e.message}" }
         }
     }
 
-    override fun getWeather(date: String): Flow<WeatherModel?> =
-        weatherDataLocalDataSource.getWeather(date)
+    override fun getWeather(date: LocalDate): Flow<WeatherModel?> =
+        weatherLocalDataSource.getWeather(date)
 }

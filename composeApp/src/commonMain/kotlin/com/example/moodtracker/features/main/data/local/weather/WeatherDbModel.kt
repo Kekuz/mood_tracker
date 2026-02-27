@@ -1,4 +1,4 @@
-package com.example.moodtracker.features.main.data.local
+package com.example.moodtracker.features.main.data.local.weather
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

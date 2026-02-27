@@ -1,4 +1,4 @@
-package com.example.moodtracker.features.main.data.network
+package com.example.moodtracker.features.main.data.network.weather
 
 import com.example.moodtracker.core.ApiConfig
 import com.example.moodtracker.features.main.domain.Measurement

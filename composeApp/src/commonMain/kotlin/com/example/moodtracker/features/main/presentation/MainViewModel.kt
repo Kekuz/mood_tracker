@@ -2,9 +2,12 @@ package com.example.moodtracker.features.main.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import co.touchlab.kermit.Logger
 import com.example.moodtracker.core.getToday
 import com.example.moodtracker.features.login.domain.UserRepository
 import com.example.moodtracker.features.main.domain.Emotion
+import com.example.moodtracker.features.main.domain.EmotionModel
+import com.example.moodtracker.features.main.domain.EmotionRepository
 import com.example.moodtracker.features.main.domain.Measurement
 import com.example.moodtracker.features.main.domain.WeatherRepository
 import com.example.moodtracker.features.main.presentation.models.toWeatherUiModel
@@ -16,7 +19,8 @@ import kotlinx.coroutines.launch
 
 class MainViewModel(
     private val userRepository: UserRepository,
-    private val weatherRepository: WeatherRepository
+    private val weatherRepository: WeatherRepository,
+    private val emotionRepository: EmotionRepository,
 ) : ViewModel() {
     private val _uiState: MutableStateFlow<MainUiState> = MutableStateFlow(MainUiState())
     val uiState = _uiState.asStateFlow()
@@ -25,6 +29,7 @@ class MainViewModel(
         observeUser()
         setMockData()
         observeWeather()
+        observeEmotions()
     }
 
     private fun setMockData() {
@@ -32,6 +37,16 @@ class MainViewModel(
             it.copy(
                 emotionDateRelations = mockEmotionDateRelationsMap
             )
+        }
+    }
+
+    private fun observeEmotions() {
+        viewModelScope.launch {
+            emotionRepository.getEmotion(getToday()).onStart {
+                _uiState.update { it.copy(visibleState = MainUiState.VisibleState.Loading) }
+            }.collect {
+
+            }
         }
     }
 
@@ -62,7 +77,7 @@ class MainViewModel(
     private fun loadWeather(userCity: String?) {
         viewModelScope.launch {
             userCity?.let {
-                weatherRepository.saveWeatherFromNetwork(
+                weatherRepository.upsertWeatherFromNetwork(
                     city = userCity,
                     //TODO: сделать выбор единиц измерения
                     measurement = Measurement.METRIC,
@@ -73,7 +88,7 @@ class MainViewModel(
 
     private fun observeWeather() {
         viewModelScope.launch {
-            weatherRepository.getWeather(getToday().toString()).onStart {
+            weatherRepository.getWeather(getToday()).onStart {
                 _uiState.update {
                     it.copy(
                         visibleState = MainUiState.VisibleState.Loading
@@ -98,7 +113,7 @@ class MainViewModel(
     }
 
     fun onCurrentDateClick() {
-        // TODO
+        // TODO: сделать функционал (открытие диалога со своими эмоциями)
     }
 
     fun onTodayEmotionChooseClick(emotion: Emotion) {
@@ -117,7 +132,21 @@ class MainViewModel(
         }
     }
 
-    fun onSaveEmotionsClick() {
-        // TODO логика сохранения
+    fun onSaveEmotionsClick(onSuccessAction: () -> Unit) {
+        viewModelScope.launch {
+            val state = uiState.value
+            if (state.chosenEmotion == null || state.fillingsTextFieldValue.isBlank()) {
+                // TODO сделать реакцию на ошибку
+                Logger.d {"Saving emotions error, chosen emotion or fillings are not exist"}
+            } else {
+                val emotionModel = EmotionModel(
+                    emotion = state.chosenEmotion,
+                    fillings = state.fillingsTextFieldValue,
+                    date = getToday()
+                )
+                emotionRepository.upsertEmotion(emotionModel)
+                onSuccessAction()
+            }
+        }
     }
 }

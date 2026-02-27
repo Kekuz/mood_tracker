@@ -1,6 +1,6 @@
 package com.example.moodtracker.features.main.domain
 
-import com.example.moodtracker.features.main.data.local.WeatherDbModel
+import com.example.moodtracker.features.main.data.local.weather.WeatherDbModel
 import kotlinx.datetime.LocalDate
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid

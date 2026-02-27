@@ -1,0 +1,25 @@
+package com.example.moodtracker.features.main.data
+
+import co.touchlab.kermit.Logger
+import com.example.moodtracker.features.main.domain.EmotionLocalDataSource
+import com.example.moodtracker.features.main.domain.EmotionModel
+import com.example.moodtracker.features.main.domain.EmotionRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.datetime.LocalDate
+
+class EmotionRepositoryImpl(
+    private val localDataSourceImpl: EmotionLocalDataSource
+) : EmotionRepository {
+    override suspend fun upsertEmotion(
+        emotionModel: EmotionModel,
+    ) {
+        try {
+            localDataSourceImpl.upsertEmotion(emotionModel)
+        } catch (e: Exception) {
+            Logger.e(e) { "Saving error ${e.message}" }
+        }
+    }
+
+    override fun getEmotion(date: LocalDate): Flow<EmotionModel?> =
+        localDataSourceImpl.getEmotion(date)
+}
