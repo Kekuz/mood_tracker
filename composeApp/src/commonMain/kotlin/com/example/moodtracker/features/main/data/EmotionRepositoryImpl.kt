@@ -28,4 +28,7 @@ class EmotionRepositoryImpl(
 
     override suspend fun upsertEmotions(list: List<EmotionModel>) =
         localDataSourceImpl.upsertEmotions(list)
+
+    override fun getEmotionWithWeatherFlow() =
+        localDataSourceImpl.getEmotionWithWeatherFlow()
 }

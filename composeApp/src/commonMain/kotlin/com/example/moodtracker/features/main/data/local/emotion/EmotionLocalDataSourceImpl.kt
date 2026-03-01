@@ -1,6 +1,7 @@
 package com.example.moodtracker.features.main.data.local.emotion
 
 import co.touchlab.kermit.Logger
+import com.example.moodtracker.features.graphics.data.local.toEmotionWithWeatherModelList
 import com.example.moodtracker.features.main.domain.emotion.EmotionLocalDataSource
 import com.example.moodtracker.features.main.domain.emotion.EmotionModel
 import kotlinx.coroutines.flow.first
@@ -29,4 +30,7 @@ class EmotionLocalDataSourceImpl(
 
     override fun getAllEmotions() =
         dao.getAllEmotions().map { it.toEmotionListModel() }
+
+    override fun getEmotionWithWeatherFlow() =
+        dao.getEmotionWithWeatherDbModelsFlow().map { it.toEmotionWithWeatherModelList() }
 }

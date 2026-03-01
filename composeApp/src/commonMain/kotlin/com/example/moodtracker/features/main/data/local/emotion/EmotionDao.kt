@@ -2,7 +2,9 @@ package com.example.moodtracker.features.main.data.local.emotion
 
 import androidx.room.Dao
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.Upsert
+import com.example.moodtracker.features.graphics.data.local.EmotionWithWeatherDbModel
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -18,4 +20,8 @@ interface EmotionDao {
 
     @Upsert
     suspend fun upsertEmotions(emotions: List<EmotionDbModel>)
+
+    @Transaction
+    @Query("SELECT * FROM emotion")
+    fun getEmotionWithWeatherDbModelsFlow(): Flow<List<EmotionWithWeatherDbModel>>
 }

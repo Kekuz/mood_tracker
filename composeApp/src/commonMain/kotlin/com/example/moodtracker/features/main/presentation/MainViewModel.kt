@@ -11,7 +11,7 @@ import com.example.moodtracker.features.main.domain.emotion.EmotionRepository
 import com.example.moodtracker.features.main.domain.weather.Measurement
 import com.example.moodtracker.features.main.domain.weather.WeatherRepository
 import com.example.moodtracker.features.main.presentation.mock.mockEmotionModels
-import com.example.moodtracker.features.main.presentation.mock.mockWeatherForecast
+import com.example.moodtracker.features.main.presentation.mock.mockSummerWeatherForecast
 import com.example.moodtracker.features.main.presentation.models.toWeatherUiModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -29,7 +29,7 @@ class MainViewModel(
 
     init {
         observeUser()
-        addMockEmotionAndWeather()
+        //addMockEmotionAndWeather()
         observeWeather()
         observeEmotions()
     }
@@ -38,7 +38,7 @@ class MainViewModel(
     private fun addMockEmotionAndWeather() {
         viewModelScope.launch {
             emotionRepository.upsertEmotions(mockEmotionModels)
-            weatherRepository.upsertWeather(mockWeatherForecast)
+            weatherRepository.upsertWeather(mockSummerWeatherForecast)
         }
     }
 

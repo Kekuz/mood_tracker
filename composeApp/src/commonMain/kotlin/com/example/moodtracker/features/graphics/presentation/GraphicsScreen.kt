@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -22,10 +23,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.moodtracker.features.graphics.domain.EmotionWithWeatherIconModel
+import com.example.moodtracker.features.graphics.presentation.composables.AverageMoodForWeather
+import com.example.moodtracker.features.main.domain.emotion.Emotion
 import com.example.moodtracker.ui.components.TopBarBottom
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 
@@ -80,6 +82,15 @@ fun GraphicsScreen(
                 .fillMaxSize()
                 .verticalScroll(scrollState)
         ) {
+            Text(
+                text = "Среднее настроение по типу погоды",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(start = 16.dp, bottom = 8.dp, end = 16.dp)
+            )
+            AverageMoodForWeather(
+                modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth(),
+                averageMoodForWeather = uiState.value.averageMoodForWeather,
+            )
         }
     }
 }
@@ -91,7 +102,21 @@ private fun Preview() {
         GraphicsScreen(
             uiState = mutableStateOf(
                 GraphicsUiState(
-                    visibleState = GraphicsUiState.VisibleState.Idle
+                    visibleState = GraphicsUiState.VisibleState.Idle,
+                    averageMoodForWeather = mapOf(
+                        "Ясно" to EmotionWithWeatherIconModel(
+                            Emotion.HAPPINESS,
+                            "01d"
+                        ),
+                        "Снег" to EmotionWithWeatherIconModel(
+                            Emotion.NEUTRAL,
+                            "13d"
+                        ),
+                        "Умеренный дождь" to EmotionWithWeatherIconModel(
+                            Emotion.SADNESS,
+                            "10d"
+                        ),
+                    )
                 )
             )
         )
