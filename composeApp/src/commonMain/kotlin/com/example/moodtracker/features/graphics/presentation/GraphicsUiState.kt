@@ -1,3 +1,10 @@
 package com.example.moodtracker.features.graphics.presentation
 
-class GraphicsUiState
+data class GraphicsUiState(
+    val visibleState: VisibleState = VisibleState.Loading
+){
+    enum class VisibleState{
+        Idle,
+        Loading
+    }
+}

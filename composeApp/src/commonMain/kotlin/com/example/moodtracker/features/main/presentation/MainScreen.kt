@@ -58,7 +58,6 @@ import moodtracker.composeapp.generated.resources.Res
 import moodtracker.composeapp.generated.resources.ic_location
 import moodtracker.composeapp.generated.resources.ic_sparkles
 import org.jetbrains.compose.resources.painterResource
-import kotlin.time.Duration.Companion.days
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -72,30 +71,34 @@ fun MainScreen(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            TopAppBar(
-                title = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        uiState.value.user?.city?.let {
-                            Icon(
-                                painter = painterResource(Res.drawable.ic_location),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onPrimary,
+            Column {
+                TopAppBar(
+                    title = {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            uiState.value.user?.city?.let {
+                                Icon(
+                                    painter = painterResource(Res.drawable.ic_location),
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onPrimary,
+                                )
+                            }
+                            Text(
+                                text = uiState.value.user?.city ?: "",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onPrimary,
+                                modifier = Modifier.padding(start = 8.dp)
                             )
                         }
-                        Text(
-                            text = uiState.value.user?.city ?: "",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.padding(start = 8.dp)
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.primary
+                    )
                 )
-            )
+                TopBarBottom()
+            }
+
         },
         contentWindowInsets = WindowInsets()
     ) { innerPadding ->
@@ -127,7 +130,6 @@ fun MainScreen(
                 }
                 .imePadding()
         ) {
-            TopBarBottom()
             MoodTrackerWeekPager(
                 today = uiState.value.today,
                 onCurrentDateClick = onCurrentDateClick,

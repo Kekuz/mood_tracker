@@ -59,19 +59,23 @@ fun LoginScreen(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = "Вход",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.padding(start = 16.dp)
+            Column {
+                TopAppBar(
+                    title = {
+                        Text(
+                            text = "Вход",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.padding(start = 16.dp)
+                        )
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.primary
                     )
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary
                 )
-            )
+                TopBarBottom()
+            }
+
         },
         bottomBar = {
             MoodTrackerButton(
@@ -110,7 +114,6 @@ fun LoginScreen(
                 .imePadding()
         ) {
             Column {
-                TopBarBottom()
                 Text(
                     text = "Добро пожаловать в",
                     style = MaterialTheme.typography.titleLarge,
