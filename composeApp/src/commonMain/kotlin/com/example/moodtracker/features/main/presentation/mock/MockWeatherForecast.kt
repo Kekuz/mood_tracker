@@ -175,5 +175,82 @@ val mockSummerWeatherForecast = listOf(
         humidity = 50,
         visibility = 10000,
         date = getToday().minus(DatePeriod(days = 7))
+    ),
+    WeatherModel(
+        weatherFeelsLike = 27.2,
+        weatherTypeId = 800,
+        weatherTemp = 25.9,
+        weatherDescription = "Ясно",
+        iconName = "01d",
+        pressure = 1018,
+        humidity = 52,
+        visibility = 10000,
+        date = getToday().minus(DatePeriod(days = 8))
+    ),
+    WeatherModel(
+        weatherFeelsLike = 26.0,
+        weatherTypeId = 801,
+        weatherTemp = 24.8,
+        weatherDescription = "Малооблачно",
+        iconName = "02d",
+        pressure = 1016,
+        humidity = 58,
+        visibility = 10000,
+        date = getToday().minus(DatePeriod(days = 9))
+    ),
+    WeatherModel(
+        weatherFeelsLike = 23.7,
+        weatherTypeId = 803,
+        weatherTemp = 22.9,
+        weatherDescription = "Облачно",
+        iconName = "04d",
+        pressure = 1014,
+        humidity = 64,
+        visibility = 10000,
+        date = getToday().minus(DatePeriod(days = 10))
+    ),
+    WeatherModel(
+        weatherFeelsLike = 21.9,
+        weatherTypeId = 500,
+        weatherTemp = 22.3,
+        weatherDescription = "Небольшой дождь",
+        iconName = "10d",
+        pressure = 1009,
+        humidity = 71,
+        visibility = 8000,
+        date = getToday().minus(DatePeriod(days = 11))
+    ),
+    WeatherModel(
+        weatherFeelsLike = 24.5,
+        weatherTypeId = 802,
+        weatherTemp = 23.6,
+        weatherDescription = "Переменная облачность",
+        iconName = "03d",
+        pressure = 1015,
+        humidity = 60,
+        visibility = 10000,
+        date = getToday().minus(DatePeriod(days = 12))
+    ),
+    WeatherModel(
+        weatherFeelsLike = 22.4,
+        weatherTypeId = 701,
+        weatherTemp = 21.8,
+        weatherDescription = "Туман",
+        iconName = "50d",
+        pressure = 1012,
+        humidity = 80,
+        visibility = 4000,
+        date = getToday().minus(DatePeriod(days = 13))
+    ),
+    WeatherModel(
+        weatherFeelsLike = 28.1,
+        weatherTypeId = 800,
+        weatherTemp = 26.7,
+        weatherDescription = "Ясно",
+        iconName = "01d",
+        pressure = 1019,
+        humidity = 50,
+        visibility = 10000,
+        date = getToday().minus(DatePeriod(days = 14))
     )
 )

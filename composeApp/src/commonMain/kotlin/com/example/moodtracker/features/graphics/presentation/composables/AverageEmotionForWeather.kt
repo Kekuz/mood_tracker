@@ -12,17 +12,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.moodtracker.features.graphics.domain.EmotionWithWeatherIconModel
+import com.example.moodtracker.features.graphics.domain.EmotionWithPercentModel
+import com.example.moodtracker.features.graphics.domain.AverageEmotionForWeatherGraphicInfo
 import com.example.moodtracker.features.main.domain.emotion.Emotion
 import com.example.moodtracker.features.main.presentation.components.EmotionImage
 import com.example.moodtracker.features.main.presentation.components.WeatherIcon
 import com.example.moodtracker.ui.components.MoodTrackerCard
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
+import kotlin.math.roundToInt
 
 @Composable
 fun AverageMoodForWeather(
     modifier: Modifier = Modifier,
-    averageMoodForWeather: Map<String, EmotionWithWeatherIconModel>,
+    averageMoodForWeather: Map<String, AverageEmotionForWeatherGraphicInfo>,
 ) {
     MoodTrackerCard(
         modifier = modifier
@@ -48,10 +50,17 @@ fun AverageMoodForWeather(
                         text = "${item.key} -",
                         modifier = Modifier.padding(end = 8.dp)
                     )
-                    EmotionImage(
-                        emotion = item.value.emotion,
-                        modifier = Modifier.size(24.dp)
-                    )
+                    item.value.emotionsWithPercent.forEach {
+                        EmotionImage(
+                            emotion = it.emotion,
+                            modifier = Modifier.padding(end = 8.dp).size(24.dp)
+                        )
+                        Text(
+                            text = "${it.percent?.roundToInt() ?: "?"}%",
+                            modifier = Modifier.padding(end = 8.dp)
+                        )
+                    }
+
                 }
             }
         }
@@ -64,18 +73,33 @@ private fun Preview() {
     MoodTrackerTheme {
         AverageMoodForWeather(
             averageMoodForWeather = mapOf(
-                "Ясно" to EmotionWithWeatherIconModel(
-                    Emotion.HAPPINESS,
-                    "01d"
+                "Ясно" to AverageEmotionForWeatherGraphicInfo(
+                    "01d",
+                    listOf(
+                        EmotionWithPercentModel(
+                            Emotion.HAPPINESS,
+                            90.0,
+                        )
+                    )
                 ),
-                "Снег" to EmotionWithWeatherIconModel(
-                    Emotion.NEUTRAL,
-                    "13d"
+                "Ясно" to AverageEmotionForWeatherGraphicInfo(
+                    "13d",
+                    listOf(
+                        EmotionWithPercentModel(
+                            Emotion.NEUTRAL,
+                            60.6,
+                        )
+                    )
                 ),
-                "Умеренный дождь" to EmotionWithWeatherIconModel(
-                    Emotion.SADNESS,
-                    "10d"
-                ),
+                "Снег" to AverageEmotionForWeatherGraphicInfo(
+                    "10d",
+                    listOf(
+                        EmotionWithPercentModel(
+                            Emotion.SADNESS,
+                            90.9,
+                        )
+                    )
+                )
             )
         )
     }

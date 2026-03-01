@@ -25,7 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.moodtracker.features.graphics.domain.EmotionWithWeatherIconModel
+import com.example.moodtracker.features.graphics.domain.EmotionWithPercentModel
+import com.example.moodtracker.features.graphics.domain.AverageEmotionForWeatherGraphicInfo
 import com.example.moodtracker.features.graphics.presentation.composables.AverageMoodForWeather
 import com.example.moodtracker.features.main.domain.emotion.Emotion
 import com.example.moodtracker.ui.components.TopBarBottom
@@ -104,19 +105,34 @@ private fun Preview() {
                 GraphicsUiState(
                     visibleState = GraphicsUiState.VisibleState.Idle,
                     averageMoodForWeather = mapOf(
-                        "Ясно" to EmotionWithWeatherIconModel(
-                            Emotion.HAPPINESS,
-                            "01d"
+                        "Ясно" to AverageEmotionForWeatherGraphicInfo(
+                            "01d",
+                            listOf(
+                                EmotionWithPercentModel(
+                                    Emotion.HAPPINESS,
+                                    90.0,
+                                )
+                            )
                         ),
-                        "Снег" to EmotionWithWeatherIconModel(
-                            Emotion.NEUTRAL,
-                            "13d"
+                        "Ясно" to AverageEmotionForWeatherGraphicInfo(
+                            "13d",
+                            listOf(
+                                EmotionWithPercentModel(
+                                    Emotion.NEUTRAL,
+                                    60.6,
+                                )
+                            )
                         ),
-                        "Умеренный дождь" to EmotionWithWeatherIconModel(
-                            Emotion.SADNESS,
-                            "10d"
-                        ),
-                    )
+                        "Снег" to AverageEmotionForWeatherGraphicInfo(
+                            "10d",
+                            listOf(
+                                EmotionWithPercentModel(
+                                    Emotion.SADNESS,
+                                    90.9,
+                                )
+                            )
+                        )
+                    ),
                 )
             )
         )
