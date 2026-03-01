@@ -1,6 +1,7 @@
 package com.example.moodtracker.features.main.presentation.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,18 +11,20 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.moodtracker.features.main.domain.Emotion
-import com.example.moodtracker.features.main.domain.TemperatureMeasure
+import com.example.moodtracker.features.main.domain.emotion.Emotion
+import com.example.moodtracker.features.main.domain.weather.TemperatureMeasure
 import com.example.moodtracker.ui.components.MoodTrackerCard
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 import moodtracker.composeapp.generated.resources.emotion_anger
@@ -49,6 +52,7 @@ fun WeatherBlockWithCharacter(
     iconName: String?,
     characterMood: Emotion,
     temperatureMeasure: TemperatureMeasure,
+    isLoading: Boolean,
 ) {
     Row(
         modifier = modifier.height(IntrinsicSize.Min),
@@ -58,44 +62,55 @@ fun WeatherBlockWithCharacter(
         MoodTrackerCard(
             modifier = Modifier.weight(1f).aspectRatio(1f)
         ) {
-            Column(
-                modifier = Modifier.fillMaxSize().padding(all = 16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                weatherFeelsLike?.let {
-                    Text(
-                        text = "Ощущается как $weatherFeelsLike${temperatureMeasure.symbol}",
-                        style = MaterialTheme.typography.bodyMedium,
-                        maxLines = 1,
-                        overflow = TextOverflow.MiddleEllipsis
-                    )
-                }
-                weatherTemp?.let {
-                    Text(
-                        text = "$weatherTemp${temperatureMeasure.symbol}",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontSize = 40.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Visible
-                    )
-                }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
+            if (isLoading){
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.Transparent),
+                    contentAlignment = Alignment.Center
                 ) {
-                    weatherDescription?.let {
+                    CircularProgressIndicator()
+                }
+            }else{
+                Column(
+                    modifier = Modifier.fillMaxSize().padding(all = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    weatherFeelsLike?.let {
                         Text(
-                            text = weatherDescription,
+                            text = "Ощущается как $weatherFeelsLike${temperatureMeasure.symbol}",
                             style = MaterialTheme.typography.bodyMedium,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
+                            maxLines = 1,
+                            overflow = TextOverflow.MiddleEllipsis
                         )
                     }
-                    iconName?.let {
-                        WeatherIcon(
-                            iconName = iconName,
-                            modifier = Modifier.height(64.dp)
+                    weatherTemp?.let {
+                        Text(
+                            text = "$weatherTemp${temperatureMeasure.symbol}",
+                            style = MaterialTheme.typography.titleLarge,
+                            fontSize = 40.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Visible
                         )
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        weatherDescription?.let {
+                            Text(
+                                text = weatherDescription,
+                                style = MaterialTheme.typography.bodyMedium,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        iconName?.let {
+                            WeatherIcon(
+                                iconName = iconName,
+                                modifier = Modifier.height(64.dp)
+                            )
+                        }
                     }
                 }
             }
@@ -155,7 +170,8 @@ private fun Preview() {
             weatherDescription = "Снег",
             iconName = "13d",
             characterMood = Emotion.HAPPINESS,
-            temperatureMeasure = TemperatureMeasure.FAHRENHEIT
+            temperatureMeasure = TemperatureMeasure.FAHRENHEIT,
+            isLoading = false
         )
     }
 }

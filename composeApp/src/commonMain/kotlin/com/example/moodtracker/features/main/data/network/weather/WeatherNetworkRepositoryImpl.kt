@@ -1,9 +1,9 @@
 package com.example.moodtracker.features.main.data.network.weather
 
 import com.example.moodtracker.core.ApiConfig
-import com.example.moodtracker.features.main.domain.Measurement
-import com.example.moodtracker.features.main.domain.WeatherModel
-import com.example.moodtracker.features.main.domain.WeatherNetworkRepository
+import com.example.moodtracker.features.main.domain.weather.Measurement
+import com.example.moodtracker.features.main.domain.weather.WeatherModel
+import com.example.moodtracker.features.main.domain.weather.WeatherNetworkRepository
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get

@@ -12,4 +12,7 @@ interface WeatherDao {
 
     @Query("SELECT * FROM weather WHERE date = :date")
     fun getWeather(date: String): Flow<WeatherDbModel?>
+
+    @Upsert
+    suspend fun upsertWeather(weather: List<WeatherDbModel>)
 }

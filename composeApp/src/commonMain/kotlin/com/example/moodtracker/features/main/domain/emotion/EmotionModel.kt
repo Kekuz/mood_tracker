@@ -1,4 +1,4 @@
-package com.example.moodtracker.features.main.domain
+package com.example.moodtracker.features.main.domain.emotion
 
 import kotlinx.datetime.LocalDate
 import kotlin.String

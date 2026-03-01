@@ -2,7 +2,7 @@ package com.example.moodtracker.features.main.presentation
 
 import com.example.moodtracker.core.getToday
 import com.example.moodtracker.features.login.domain.UserProfileModel
-import com.example.moodtracker.features.main.domain.Emotion
+import com.example.moodtracker.features.main.domain.emotion.Emotion
 import com.example.moodtracker.features.main.presentation.models.WeatherUiModel
 import kotlinx.datetime.LocalDate
 
@@ -14,6 +14,7 @@ data class MainUiState(
     val visibleState: VisibleState = VisibleState.Loading,
     val fillingsTextFieldValue: String = "",
     val chosenEmotion: Emotion? = null,
+    val isWeatherLoading: Boolean = true,
 ) {
     enum class VisibleState {
         Idle,

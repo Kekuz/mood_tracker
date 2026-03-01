@@ -1,7 +1,7 @@
 package com.example.moodtracker.features.main.data.network.weather
 
 import com.example.moodtracker.core.getToday
-import com.example.moodtracker.features.main.domain.WeatherModel
+import com.example.moodtracker.features.main.domain.weather.WeatherModel
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -25,6 +25,7 @@ fun WeatherForecastResponse.toWeatherModel(): WeatherModel {
         pressure = main.pressure,
         humidity = main.humidity,
         visibility = visibility,
+        weatherTypeId = weather?.id,
         date = getToday()
     )
 }

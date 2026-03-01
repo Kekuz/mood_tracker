@@ -1,4 +1,4 @@
-package com.example.moodtracker.features.main.domain
+package com.example.moodtracker.features.main.domain.emotion
 
 enum class Emotion(val type: EmotionType){
     ANGER(EmotionType.NEGATIVE),

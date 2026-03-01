@@ -16,7 +16,7 @@ import com.example.moodtracker.core.getToday
 import com.example.moodtracker.core.nameRus
 import com.example.moodtracker.core.shortNameRus
 import com.example.moodtracker.core.startOfWeek
-import com.example.moodtracker.features.main.domain.Emotion
+import com.example.moodtracker.features.main.domain.emotion.Emotion
 import com.example.moodtracker.ui.components.MoodTrackerCard
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 import kotlinx.datetime.DatePeriod

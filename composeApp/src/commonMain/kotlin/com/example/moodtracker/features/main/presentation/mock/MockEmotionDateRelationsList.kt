@@ -1,8 +1,8 @@
-package com.example.moodtracker.features.main.presentation
+package com.example.moodtracker.features.main.presentation.mock
 
 import com.example.moodtracker.core.getToday
-import com.example.moodtracker.features.main.domain.Emotion
-import com.example.moodtracker.features.main.domain.EmotionModel
+import com.example.moodtracker.features.main.domain.emotion.Emotion
+import com.example.moodtracker.features.main.domain.emotion.EmotionModel
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.minus
 
@@ -31,5 +31,15 @@ val mockEmotionModels = listOf(
         emotion = Emotion.SADNESS,
         fillings = "Ужастно грустил",
         date = getToday().minus(DatePeriod(days = 5))
+    ),
+    EmotionModel(
+        emotion = Emotion.HAPPINESS,
+        fillings = "Был весел и бодр",
+        date = getToday().minus(DatePeriod(days = 6))
+    ),
+    EmotionModel(
+        emotion = Emotion.NEUTRAL,
+        fillings = "Просто норм себя чувствовал",
+        date = getToday().minus(DatePeriod(days = 7))
     )
 )

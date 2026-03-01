@@ -9,11 +9,11 @@ import com.example.moodtracker.features.main.data.local.emotion.EmotionLocalData
 import com.example.moodtracker.features.main.data.local.weather.WeatherDao
 import com.example.moodtracker.features.main.data.local.weather.WeatherLocalDataSourceImpl
 import com.example.moodtracker.features.main.data.network.weather.WeatherNetworkRepositoryImpl
-import com.example.moodtracker.features.main.domain.EmotionLocalDataSource
-import com.example.moodtracker.features.main.domain.EmotionRepository
-import com.example.moodtracker.features.main.domain.WeatherLocalDataSource
-import com.example.moodtracker.features.main.domain.WeatherNetworkRepository
-import com.example.moodtracker.features.main.domain.WeatherRepository
+import com.example.moodtracker.features.main.domain.emotion.EmotionLocalDataSource
+import com.example.moodtracker.features.main.domain.emotion.EmotionRepository
+import com.example.moodtracker.features.main.domain.weather.WeatherLocalDataSource
+import com.example.moodtracker.features.main.domain.weather.WeatherNetworkRepository
+import com.example.moodtracker.features.main.domain.weather.WeatherRepository
 import com.example.moodtracker.features.main.presentation.MainViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module

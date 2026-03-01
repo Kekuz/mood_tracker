@@ -43,8 +43,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.moodtracker.core.getToday
-import com.example.moodtracker.features.main.domain.Emotion
-import com.example.moodtracker.features.main.domain.TemperatureMeasure
+import com.example.moodtracker.features.main.domain.emotion.Emotion
+import com.example.moodtracker.features.main.domain.weather.TemperatureMeasure
 import com.example.moodtracker.features.main.presentation.components.EmotionChooser
 import com.example.moodtracker.features.main.presentation.components.MoodTrackerWeekPager
 import com.example.moodtracker.features.main.presentation.components.WeatherBlock
@@ -113,7 +113,7 @@ fun MainScreen(
                     .background(Color.Transparent),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                CircularProgressIndicator()
             }
             return@Scaffold
         }
@@ -145,6 +145,7 @@ fun MainScreen(
                         ?: Emotion.NEUTRAL),
                 //todo поменять, когда будет сделано
                 temperatureMeasure = TemperatureMeasure.CELSIUS,
+                isLoading = uiState.value.isWeatherLoading,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 16.dp)

@@ -4,7 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.moodtracker.features.main.domain.Emotion
+import com.example.moodtracker.features.main.domain.emotion.Emotion
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 import moodtracker.composeapp.generated.resources.Res
 import moodtracker.composeapp.generated.resources.cold_sweat

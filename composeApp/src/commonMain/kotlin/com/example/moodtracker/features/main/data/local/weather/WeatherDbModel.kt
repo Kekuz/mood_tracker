@@ -2,7 +2,7 @@ package com.example.moodtracker.features.main.data.local.weather
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.example.moodtracker.features.main.domain.WeatherModel
+import com.example.moodtracker.features.main.domain.weather.WeatherModel
 import kotlinx.datetime.LocalDate
 
 @Entity(
@@ -11,6 +11,7 @@ import kotlinx.datetime.LocalDate
 data class WeatherDbModel(
     @PrimaryKey
     val id: String,
+    val weatherTypeId: Int?,
     val weatherFeelsLike: Double?,
     val weatherTemp: Double?,
     val weatherDescription: String?,
@@ -24,6 +25,7 @@ data class WeatherDbModel(
 fun WeatherDbModel.toWeatherModel() =
     WeatherModel(
         weatherFeelsLike = weatherFeelsLike,
+        weatherTypeId = weatherTypeId,
         weatherTemp = weatherTemp,
         weatherDescription = weatherDescription,
         iconName = iconName,

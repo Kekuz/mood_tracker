@@ -1,8 +1,8 @@
 package com.example.moodtracker.features.main.data.local.emotion
 
 import co.touchlab.kermit.Logger
-import com.example.moodtracker.features.main.domain.EmotionLocalDataSource
-import com.example.moodtracker.features.main.domain.EmotionModel
+import com.example.moodtracker.features.main.domain.emotion.EmotionLocalDataSource
+import com.example.moodtracker.features.main.domain.emotion.EmotionModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.LocalDate

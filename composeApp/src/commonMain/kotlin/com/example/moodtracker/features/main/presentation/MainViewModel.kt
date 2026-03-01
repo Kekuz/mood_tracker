@@ -5,11 +5,13 @@ import androidx.lifecycle.viewModelScope
 import co.touchlab.kermit.Logger
 import com.example.moodtracker.core.getToday
 import com.example.moodtracker.features.login.domain.UserRepository
-import com.example.moodtracker.features.main.domain.Emotion
-import com.example.moodtracker.features.main.domain.EmotionModel
-import com.example.moodtracker.features.main.domain.EmotionRepository
-import com.example.moodtracker.features.main.domain.Measurement
-import com.example.moodtracker.features.main.domain.WeatherRepository
+import com.example.moodtracker.features.main.domain.emotion.Emotion
+import com.example.moodtracker.features.main.domain.emotion.EmotionModel
+import com.example.moodtracker.features.main.domain.emotion.EmotionRepository
+import com.example.moodtracker.features.main.domain.weather.Measurement
+import com.example.moodtracker.features.main.domain.weather.WeatherRepository
+import com.example.moodtracker.features.main.presentation.mock.mockEmotionModels
+import com.example.moodtracker.features.main.presentation.mock.mockWeatherForecast
 import com.example.moodtracker.features.main.presentation.models.toWeatherUiModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -27,15 +29,16 @@ class MainViewModel(
 
     init {
         observeUser()
-        //addMockEmotionCalendarData()
+        addMockEmotionAndWeather()
         observeWeather()
         observeEmotions()
     }
 
     // Load mockup data
-    private fun addMockEmotionCalendarData() {
+    private fun addMockEmotionAndWeather() {
         viewModelScope.launch {
             emotionRepository.upsertEmotions(mockEmotionModels)
+            weatherRepository.upsertWeather(mockWeatherForecast)
         }
     }
 
@@ -98,7 +101,8 @@ class MainViewModel(
             weatherRepository.getWeather(getToday()).onStart {
                 _uiState.update {
                     it.copy(
-                        visibleState = MainUiState.VisibleState.Loading
+                        visibleState = MainUiState.VisibleState.Loading,
+                        isWeatherLoading = true
                     )
                 }
             }.collect { weather ->
@@ -106,6 +110,7 @@ class MainViewModel(
                     _uiState.update {
                         it.copy(
                             weatherUiModel = weather.toWeatherUiModel(),
+                            isWeatherLoading = false
                         )
                     }
                 }

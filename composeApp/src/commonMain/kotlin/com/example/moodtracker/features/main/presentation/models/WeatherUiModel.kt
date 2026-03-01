@@ -1,6 +1,6 @@
 package com.example.moodtracker.features.main.presentation.models
 
-import com.example.moodtracker.features.main.domain.WeatherModel
+import com.example.moodtracker.features.main.domain.weather.WeatherModel
 import kotlin.math.roundToInt
 
 data class WeatherUiModel(

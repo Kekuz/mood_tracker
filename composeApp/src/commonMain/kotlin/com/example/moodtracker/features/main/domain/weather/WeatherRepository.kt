@@ -1,4 +1,4 @@
-package com.example.moodtracker.features.main.domain
+package com.example.moodtracker.features.main.domain.weather
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.datetime.LocalDate
@@ -10,4 +10,5 @@ interface WeatherRepository {
     )
 
     fun getWeather(date: LocalDate): Flow<WeatherModel?>
+    suspend fun upsertWeather(weather: List<WeatherModel>)
 }

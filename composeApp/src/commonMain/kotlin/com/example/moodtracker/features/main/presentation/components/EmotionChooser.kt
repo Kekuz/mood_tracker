@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.moodtracker.features.main.domain.Emotion
+import com.example.moodtracker.features.main.domain.emotion.Emotion
 import com.example.moodtracker.ui.components.MoodTrackerCard
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 
