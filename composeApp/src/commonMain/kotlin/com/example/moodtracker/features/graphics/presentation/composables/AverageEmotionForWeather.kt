@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -38,6 +39,12 @@ fun AverageMoodForWeather(
             ),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            Text(
+                text = "Среднее настроение по типу погоды",
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.padding(start = 8.dp, end = 16.dp)
+            )
+
             averageMoodForWeather.forEach { item ->
                 Row(
                     verticalAlignment = Alignment.CenterVertically
@@ -48,6 +55,7 @@ fun AverageMoodForWeather(
                     )
                     Text(
                         text = "${item.key} -",
+                        style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(end = 8.dp)
                     )
                     item.value.emotionsWithPercent.forEach {
@@ -57,6 +65,7 @@ fun AverageMoodForWeather(
                         )
                         Text(
                             text = "${it.percent?.roundToInt() ?: "?"}%",
+                            style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.padding(end = 8.dp)
                         )
                     }

@@ -27,7 +27,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.moodtracker.features.graphics.domain.EmotionWithPercentModel
 import com.example.moodtracker.features.graphics.domain.AverageEmotionForWeatherGraphicInfo
+import com.example.moodtracker.features.graphics.domain.EmotionCountModel
 import com.example.moodtracker.features.graphics.presentation.composables.AverageMoodForWeather
+import com.example.moodtracker.features.graphics.presentation.composables.EmotionRatioGraphic
 import com.example.moodtracker.features.main.domain.emotion.Emotion
 import com.example.moodtracker.ui.components.TopBarBottom
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
@@ -83,15 +85,23 @@ fun GraphicsScreen(
                 .fillMaxSize()
                 .verticalScroll(scrollState)
         ) {
-            Text(
-                text = "Среднее настроение по типу погоды",
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(start = 16.dp, bottom = 8.dp, end = 16.dp)
-            )
-            AverageMoodForWeather(
-                modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth(),
-                averageMoodForWeather = uiState.value.averageMoodForWeather,
-            )
+            if (uiState.value.averageMoodForWeather.isNotEmpty()) {
+                AverageMoodForWeather(
+                    modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth(),
+                    averageMoodForWeather = uiState.value.averageMoodForWeather,
+                )
+            }
+            if (uiState.value.emotionsRatio.isNotEmpty()) {
+                EmotionRatioGraphic(
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp)
+                        .padding(top = 16.dp)
+                        .fillMaxWidth(),
+                    emotionsRatio = uiState.value.emotionsRatio,
+                    emotionsCount = uiState.value.allEmotionsCount,
+                )
+            }
+
         }
     }
 }
@@ -104,6 +114,7 @@ private fun Preview() {
             uiState = mutableStateOf(
                 GraphicsUiState(
                     visibleState = GraphicsUiState.VisibleState.Idle,
+                    allEmotionsCount = 15,
                     averageMoodForWeather = mapOf(
                         "Ясно" to AverageEmotionForWeatherGraphicInfo(
                             "01d",
@@ -133,6 +144,28 @@ private fun Preview() {
                             )
                         )
                     ),
+                    emotionsRatio = listOf(
+                        EmotionCountModel(
+                            emotion = Emotion.HAPPINESS,
+                            count = 5
+                        ),
+                        EmotionCountModel(
+                            emotion = Emotion.ANGER,
+                            count = 4
+                        ),
+                        EmotionCountModel(
+                            emotion = Emotion.SADNESS,
+                            count = 3
+                        ),
+                        EmotionCountModel(
+                            emotion = Emotion.NEUTRAL,
+                            count = 2
+                        ),
+                        EmotionCountModel(
+                            emotion = Emotion.ANXIETY,
+                            count = 1
+                        )
+                    )
                 )
             )
         )
