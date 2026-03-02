@@ -2,6 +2,7 @@ package com.example.moodtracker.features.graphics.data
 
 import com.example.moodtracker.features.graphics.domain.EmotionWithPercentModel
 import com.example.moodtracker.features.graphics.domain.AverageEmotionForWeatherGraphicInfo
+import com.example.moodtracker.features.graphics.domain.EmotionCountModel
 import com.example.moodtracker.features.graphics.domain.GraphicsRepository
 import com.example.moodtracker.features.main.domain.emotion.EmotionRepository
 import com.example.moodtracker.features.main.domain.weather.simplifyWeatherDescription
@@ -19,14 +20,16 @@ class GraphicsRepositoryImpl(
                     val simplified = item.weather
                         .simplifyWeatherDescription() // Упрощаем погодные условия до 7 базовых
 
-                    val description = simplified.weatherDescription // Проверка описания погоды на null
-                        ?: return@mapNotNull null
+                    val description =
+                        simplified.weatherDescription // Проверка описания погоды на null
+                            ?: return@mapNotNull null
 
                     description to item
-                }.groupBy( // группируем в map, ключ - описание, значение - отношение эмоций к погоде
-                    keySelector = { it.first },
-                    valueTransform = { it.second }
-                ).mapValues { (_, items) -> // делаем маппинг значения
+                }
+                    .groupBy( // группируем в map, ключ - описание, значение - отношение эмоций к погоде
+                        keySelector = { it.first },
+                        valueTransform = { it.second }
+                    ).mapValues { (_, items) -> // делаем маппинг значения
                     val total = items.size.toDouble()
                     val weatherIcon = items.first().weather.iconName ?: ""
 
@@ -51,7 +54,10 @@ class GraphicsRepositoryImpl(
             }
     }
 
-    companion object{
+    override fun emotionRatio(): Flow<List<EmotionCountModel>> =
+        emotionRepository.getEmotionRatioFlow()
+
+    companion object {
         private const val TOP_COUNT_EMOTIONS_IN_WEATHER_DESCRIPTION = 3
     }
 }

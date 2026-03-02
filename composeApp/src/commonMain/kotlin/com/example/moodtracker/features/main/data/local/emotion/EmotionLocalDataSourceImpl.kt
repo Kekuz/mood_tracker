@@ -1,6 +1,7 @@
 package com.example.moodtracker.features.main.data.local.emotion
 
 import co.touchlab.kermit.Logger
+import com.example.moodtracker.features.graphics.data.local.toEmotionCountModelList
 import com.example.moodtracker.features.graphics.data.local.toEmotionWithWeatherModelList
 import com.example.moodtracker.features.main.domain.emotion.EmotionLocalDataSource
 import com.example.moodtracker.features.main.domain.emotion.EmotionModel
@@ -10,7 +11,7 @@ import kotlinx.datetime.LocalDate
 
 class EmotionLocalDataSourceImpl(
     private val dao: EmotionDao,
-): EmotionLocalDataSource {
+) : EmotionLocalDataSource {
     override suspend fun upsertEmotion(model: EmotionModel) {
         val oldEmotion = dao.getEmotion(model.date.toString()).first()
         if (oldEmotion != null) {
@@ -33,4 +34,8 @@ class EmotionLocalDataSourceImpl(
 
     override fun getEmotionWithWeatherFlow() =
         dao.getEmotionWithWeatherDbModelsFlow().map { it.toEmotionWithWeatherModelList() }
+
+    override fun getEmotionRatioFlow() =
+        dao.getEmotionRatio().map { it.toEmotionCountModelList() }
+
 }

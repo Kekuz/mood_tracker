@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
+import com.example.moodtracker.features.graphics.data.local.EmotionCountDbModel
 import com.example.moodtracker.features.graphics.data.local.EmotionWithWeatherDbModel
 import kotlinx.coroutines.flow.Flow
 
@@ -24,4 +25,14 @@ interface EmotionDao {
     @Transaction
     @Query("SELECT * FROM emotion")
     fun getEmotionWithWeatherDbModelsFlow(): Flow<List<EmotionWithWeatherDbModel>>
+
+    @Query(
+        """
+        SELECT e.emotion, COUNT(*) as count 
+            FROM emotion e
+            GROUP BY e.emotion
+            ORDER BY count DESC
+        """
+    )
+    fun getEmotionRatio(): Flow<List<EmotionCountDbModel>>
 }

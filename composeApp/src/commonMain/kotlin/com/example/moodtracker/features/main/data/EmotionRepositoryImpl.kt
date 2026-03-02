@@ -31,4 +31,7 @@ class EmotionRepositoryImpl(
 
     override fun getEmotionWithWeatherFlow() =
         localDataSourceImpl.getEmotionWithWeatherFlow()
+
+    override fun getEmotionRatioFlow() =
+        localDataSourceImpl.getEmotionRatioFlow()
 }

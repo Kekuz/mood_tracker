@@ -17,6 +17,7 @@ class GraphicsViewModel(
 
     init {
         observeAverageMoodForWeather()
+        observeEmotionRatio()
     }
 
     private fun observeAverageMoodForWeather() {
@@ -27,6 +28,22 @@ class GraphicsViewModel(
                 _uiState.update {
                     it.copy(
                         averageMoodForWeather = emotionForWeatherMap,
+                        visibleState = GraphicsUiState.VisibleState.Idle,
+                    )
+                }
+            }
+        }
+    }
+
+    private fun observeEmotionRatio(){
+        viewModelScope.launch {
+            graphicsRepository.emotionRatio().onStart {
+                _uiState.update { it.copy(visibleState = GraphicsUiState.VisibleState.Loading) }
+            }.collect { emotionRatio ->
+                _uiState.update {
+                    it.copy(
+                        emotionsRatio = emotionRatio,
+                        allEmotionsCount = emotionRatio.sumOf { emotionCount -> emotionCount.count },
                         visibleState = GraphicsUiState.VisibleState.Idle,
                     )
                 }
