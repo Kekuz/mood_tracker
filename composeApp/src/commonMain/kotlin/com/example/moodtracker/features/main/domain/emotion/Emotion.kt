@@ -9,27 +9,27 @@ enum class Emotion(
 ) {
     ANGER(
         type = EmotionType.NEGATIVE,
-        color = Color(0xffe6570f),
+        color = Color(0xFFD32F2F),
         fullName = "Злость"
     ),
     ANXIETY(
         type = EmotionType.NEGATIVE,
-        color = Color(0xff366fe2),
+        color = Color(0xFF5C6BC0),
         fullName = "Тревога"
     ),
     SADNESS(
         type = EmotionType.NEGATIVE,
-        color = Color(0xff40aff4),
+        color = Color(0xFF42A5F5),
         fullName = "Грусть"
     ),
     NEUTRAL(
         type = EmotionType.POSITIVE,
-        color = Color(0xffefd330),
+        color = Color(0xFFFFB300),
         fullName = "Нейтральное"
     ),
     HAPPINESS(
         type = EmotionType.POSITIVE,
-        color = Color(0xff1ae300),
+        color = Color(0xFF43A047),
         fullName = "Радость"
     );
 }
