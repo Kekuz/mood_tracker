@@ -81,7 +81,8 @@ fun LineChart(
     val onBackgroundColor = MaterialTheme.colorScheme.onBackground
     val smileImageScale = 0.5f
 
-    val textStyle = MaterialTheme.typography.bodyMedium
+    val textStyle =
+        MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onBackground)
 
     Canvas(modifier = modifier) {
         if (data.isEmpty()) return@Canvas
