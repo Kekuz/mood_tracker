@@ -28,8 +28,10 @@ import androidx.compose.ui.unit.dp
 import com.example.moodtracker.features.graphics.domain.EmotionWithPercentModel
 import com.example.moodtracker.features.graphics.domain.AverageEmotionForWeatherGraphicInfo
 import com.example.moodtracker.features.graphics.domain.EmotionCountModel
+import com.example.moodtracker.features.graphics.domain.WeeklyTrendPoint
 import com.example.moodtracker.features.graphics.presentation.composables.AverageMoodForWeather
 import com.example.moodtracker.features.graphics.presentation.composables.EmotionRatioGraphic
+import com.example.moodtracker.features.graphics.presentation.composables.EmotionalTrendBlock
 import com.example.moodtracker.features.main.domain.emotion.Emotion
 import com.example.moodtracker.ui.components.TopBarBottom
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
@@ -101,7 +103,20 @@ fun GraphicsScreen(
                     emotionsCount = uiState.value.allEmotionsCount,
                 )
             }
-
+            EmotionalTrendBlock(
+                data = listOf(
+                    WeeklyTrendPoint("Пн", 3.2f, Emotion.HAPPINESS),
+                    WeeklyTrendPoint("Вт", 3.8f, Emotion.ANGER),
+                    WeeklyTrendPoint("Ср", 2.9f, Emotion.NEUTRAL),
+                    WeeklyTrendPoint("Чт", 4.1f, Emotion.HAPPINESS),
+                    WeeklyTrendPoint("Пт", 4.3f, Emotion.ANXIETY),
+                    WeeklyTrendPoint("Сб", 4.0f, Emotion.NEUTRAL),
+                    WeeklyTrendPoint("Вс", 3.7f, Emotion.SADNESS),
+                ),
+                maxValue = 5f,
+                minValue = 1f,
+                modifier = Modifier.padding(16.dp)
+            )
         }
     }
 }

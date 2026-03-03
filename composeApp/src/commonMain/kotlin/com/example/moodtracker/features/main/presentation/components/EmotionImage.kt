@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.moodtracker.features.main.domain.emotion.Emotion
+import com.example.moodtracker.features.main.domain.emotion.drawable
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 import moodtracker.composeapp.generated.resources.Res
 import moodtracker.composeapp.generated.resources.cold_sweat
@@ -24,14 +25,6 @@ fun EmotionImage(
         contentDescription = "emotion emoji",
         modifier = modifier,
     )
-}
-
-fun Emotion.drawable() = when (this) {
-    Emotion.HAPPINESS -> Res.drawable.smile
-    Emotion.ANXIETY -> Res.drawable.cold_sweat
-    Emotion.ANGER -> Res.drawable.rage
-    Emotion.SADNESS -> Res.drawable.cry
-    Emotion.NEUTRAL -> Res.drawable.slightly_smiling_face
 }
 
 @Composable

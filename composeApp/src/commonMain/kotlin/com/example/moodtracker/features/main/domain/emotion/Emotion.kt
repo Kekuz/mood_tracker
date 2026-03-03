@@ -1,6 +1,14 @@
 package com.example.moodtracker.features.main.domain.emotion
 
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import moodtracker.composeapp.generated.resources.Res
+import moodtracker.composeapp.generated.resources.cold_sweat
+import moodtracker.composeapp.generated.resources.cry
+import moodtracker.composeapp.generated.resources.rage
+import moodtracker.composeapp.generated.resources.slightly_smiling_face
+import moodtracker.composeapp.generated.resources.smile
+import org.jetbrains.compose.resources.imageResource
 
 enum class Emotion(
     val type: EmotionType,
@@ -37,4 +45,17 @@ enum class Emotion(
 enum class EmotionType {
     POSITIVE,
     NEGATIVE,
+}
+
+@Composable
+fun Emotion.getBitmapImage() =
+    imageResource(drawable())
+
+
+fun Emotion.drawable() = when (this) {
+    Emotion.HAPPINESS -> Res.drawable.smile
+    Emotion.ANXIETY -> Res.drawable.cold_sweat
+    Emotion.ANGER -> Res.drawable.rage
+    Emotion.SADNESS -> Res.drawable.cry
+    Emotion.NEUTRAL -> Res.drawable.slightly_smiling_face
 }
