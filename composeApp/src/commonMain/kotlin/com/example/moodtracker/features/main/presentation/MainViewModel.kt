@@ -55,12 +55,14 @@ class MainViewModel(
                     _uiState.update {
                         it.copy(
                             isFillingsTextFieldValueEnabled = true,
+                            aiAdvice = null,
                         )
                     }
                 } else {
                     _uiState.update {
                         it.copy(
                             fillingsTextFieldValue = filling.filling,
+                            aiAdvice = filling.aiAdvice,
                             isFillingsTextFieldValueEnabled = false,
                         )
                     }
@@ -180,6 +182,7 @@ class MainViewModel(
                 // TODO сделать реакцию на ошибку
                 Logger.d { "Saving filling error, chosen filling is not exist" }
             } else {
+                _uiState.update { it.copy(isAiAdviceLoading = true) }
                 val fillingModel = FillingModel(
                     filling = state.fillingsTextFieldValue,
                     date = getToday(),
@@ -187,6 +190,7 @@ class MainViewModel(
                 fillingRepository.upsertFilling(fillingModel)
                 fillingRepository.getAndSaveAiAdviceForDate(getToday(), fillingModel.filling)
                 onSuccessAction()
+                _uiState.update { it.copy(animateAiAdvice = true, isAiAdviceLoading = false) }
             }
         }
     }

@@ -1,5 +1,9 @@
 package com.example.moodtracker.features.main.presentation
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
@@ -45,7 +49,9 @@ import androidx.compose.ui.unit.dp
 import com.example.moodtracker.core.getToday
 import com.example.moodtracker.features.main.domain.emotion.Emotion
 import com.example.moodtracker.features.main.domain.weather.TemperatureMeasure
+import com.example.moodtracker.features.main.presentation.components.AiAnswerBlock
 import com.example.moodtracker.features.main.presentation.components.EmotionChooser
+import com.example.moodtracker.features.main.presentation.components.LoadingDots
 import com.example.moodtracker.features.main.presentation.components.MoodTrackerWeekPager
 import com.example.moodtracker.features.main.presentation.components.WeatherBlock
 import com.example.moodtracker.features.main.presentation.components.WeatherBlockWithCharacter
@@ -143,7 +149,6 @@ fun MainScreen(
                 characterMood = uiState.value.chosenEmotion
                     ?: (uiState.value.emotionDateRelations[getToday().minus(DatePeriod(days = 1))]
                         ?: Emotion.NEUTRAL),
-                //todo поменять, когда будет сделано
                 temperatureMeasure = TemperatureMeasure.CELSIUS,
                 isLoading = uiState.value.isWeatherLoading,
                 modifier = Modifier
@@ -175,6 +180,7 @@ fun MainScreen(
                 onChooseClick = onTodayEmotionChooseClick,
                 currentChosenEmotion = uiState.value.chosenEmotion
             )
+
             MoodTrackerTextField(
                 enabled = uiState.value.isFillingsTextFieldValueEnabled,
                 modifier = Modifier
@@ -191,7 +197,7 @@ fun MainScreen(
                     imeAction = ImeAction.Done
                 ),
                 trailingIcon = {
-                    if (uiState.value.isFillingsTextFieldValueEnabled){
+                    if (uiState.value.isFillingsTextFieldValueEnabled) {
                         IconButton(
                             onClick = {
                                 onSaveEmotionsClick {
@@ -218,16 +224,45 @@ fun MainScreen(
                     )
                 },
             )
+            AnimatedVisibility(
+                visible = uiState.value.isAiAdviceLoading,
+                enter = fadeIn(animationSpec = tween(500)),
+                exit = fadeOut(animationSpec = tween(500))
+            ) {
+                LoadingDots(
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp, top = 4.dp)
+                )
+            }
+            AnimatedVisibility(
+                visible = !uiState.value.isAiAdviceLoading,
+                enter = fadeIn(animationSpec = tween(500)),
+                exit = fadeOut(animationSpec = tween(500))
+            ) {
+                AiAnswerBlock(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    animate = uiState.value.animateAiAdvice,
+                    text = uiState.value.aiAdvice,
+                )
+            }
+
             Text(
                 text = "ИИ проанализирует ваше состояние и даст советы",
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.outline,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
-                    .offset(y = (-10).dp),
-                textAlign = TextAlign.Center
+                    .padding(horizontal = 24.dp).then(
+                        if (uiState.value.aiAdvice != null) {
+                            Modifier.padding(top = 12.dp)
+                        } else {
+                            Modifier.offset(y = (-10).dp)
+                        }
+                    ),
+                textAlign = TextAlign.Center,
             )
+
             Spacer(
                 modifier = Modifier.height(16.dp)
             )
@@ -242,7 +277,10 @@ private fun Preview() {
         MainScreen(
             uiState = mutableStateOf(
                 MainUiState(
-                    visibleState = MainUiState.VisibleState.Idle
+                    visibleState = MainUiState.VisibleState.Idle,
+                    aiAdvice = "Очень рад,что чувствуешь себя хорошо! Не забудь насладиться этим положительным чувством.",
+                    isAiAdviceLoading = true
+
                 )
             ),
             onCurrentDateClick = {},
