@@ -17,7 +17,7 @@ class WeatherNetworkRepositoryImpl(
         city: String,
         measure: Measurement,
     ): WeatherModel {
-        val response = client.get(ApiConfig.baseUrl) {
+        val response = client.get(ApiConfig.baseWeatherUrl) {
             url {
                 parameters.append("q", "$city,ru")
                 parameters.append("APPID", apiKey)

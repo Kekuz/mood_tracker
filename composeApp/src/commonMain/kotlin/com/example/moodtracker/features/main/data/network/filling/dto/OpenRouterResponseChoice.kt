@@ -1,0 +1,8 @@
+package com.example.moodtracker.features.main.data.network.filling.dto
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class OpenRouterResponseChoice(
+    val message: OpenRouterMessageDto
+)

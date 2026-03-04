@@ -180,11 +180,12 @@ class MainViewModel(
                 // TODO сделать реакцию на ошибку
                 Logger.d { "Saving filling error, chosen filling is not exist" }
             } else {
-                val filling = FillingModel(
+                val fillingModel = FillingModel(
                     filling = state.fillingsTextFieldValue,
                     date = getToday(),
                 )
-                fillingRepository.upsertFilling(filling)
+                fillingRepository.upsertFilling(fillingModel)
+                fillingRepository.getAndSaveAiAdviceForDate(getToday(), fillingModel.filling)
                 onSuccessAction()
             }
         }

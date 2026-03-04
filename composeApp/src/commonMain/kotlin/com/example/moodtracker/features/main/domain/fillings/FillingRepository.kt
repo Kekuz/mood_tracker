@@ -6,5 +6,5 @@ import kotlinx.datetime.LocalDate
 interface FillingRepository {
     fun getFilling(date: LocalDate): Flow<FillingModel?>
     suspend fun upsertFilling(filling: FillingModel)
-    fun saveAiAdviceForDate(date: LocalDate)
+    suspend fun getAndSaveAiAdviceForDate(date: LocalDate, feelings: String)
 }
