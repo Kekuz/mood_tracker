@@ -13,7 +13,8 @@ val loginModule = module {
     factory<AuthLocalDataSource> {
         AuthLocalDataSourceImpl(
             dataStore = get(),
-            scope = get()
+            scope = get(),
+            applicationDataViper = get()
         )
     }
 

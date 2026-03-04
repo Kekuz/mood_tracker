@@ -3,6 +3,7 @@ package com.example.moodtracker.features.login.data.datastore
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import com.example.moodtracker.core.ApplicationDataViper
 import com.example.moodtracker.features.login.domain.UserProfileModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -18,6 +19,7 @@ import kotlinx.coroutines.withContext
 class AuthLocalDataSourceImpl(
     private val dataStore: DataStore<Preferences>,
     private val scope: CoroutineScope,
+    private val applicationDataViper: ApplicationDataViper,
 ) : AuthLocalDataSource {
     override suspend fun <T> saveData(data: T, key: Preferences.Key<T>) {
         withContext(Dispatchers.IO) {
@@ -49,6 +51,7 @@ class AuthLocalDataSourceImpl(
             dataStore.edit { authPreferences ->
                 authPreferences.clear()
             }
+            applicationDataViper.wipeApplicationData()
         }
     }
 
@@ -67,9 +70,9 @@ class AuthLocalDataSourceImpl(
     }
 
     override fun observeAuthState(): StateFlow<AuthState> = dataStore.data.map {
-        if (it[UserDataKeys.ID] == null){
+        if (it[UserDataKeys.ID] == null) {
             return@map AuthState.Unauthorized
-        }else {
+        } else {
             return@map AuthState.Authorized
         }
     }.stateIn(

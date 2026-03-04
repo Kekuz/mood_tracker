@@ -8,6 +8,8 @@ import androidx.room.TypeConverters
 import androidx.sqlite.SQLiteDriver
 import com.example.moodtracker.features.main.data.local.emotion.EmotionDao
 import com.example.moodtracker.features.main.data.local.emotion.EmotionDbModel
+import com.example.moodtracker.features.main.data.local.filling.FillingDao
+import com.example.moodtracker.features.main.data.local.filling.FillingDbModel
 import com.example.moodtracker.features.main.data.local.weather.WeatherDao
 import com.example.moodtracker.features.main.data.local.weather.WeatherDbModel
 import com.example.moodtracker.features.profile.data.ProfileDao
@@ -20,6 +22,7 @@ import kotlinx.coroutines.IO
         ProfileDbModel::class,
         WeatherDbModel::class,
         EmotionDbModel::class,
+        FillingDbModel::class,
     ],
     version = 1,
     exportSchema = false
@@ -30,6 +33,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun profileDao(): ProfileDao
     abstract fun weatherDao(): WeatherDao
     abstract fun emotionDao(): EmotionDao
+    abstract fun fillingDao(): FillingDao
 }
 
 expect object AppDatabaseConstructor : RoomDatabaseConstructor<AppDatabase> {

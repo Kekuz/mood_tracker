@@ -11,7 +11,6 @@ private val days = (1..14).toList().shuffled()
 val mockEmotionModels = days.map { dayOffset ->
     EmotionModel(
         emotion = Emotion.entries.random(),
-        fillings = "Mock data",
         date = getToday().minus(DatePeriod(days = dayOffset))
     )
 }

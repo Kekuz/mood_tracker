@@ -45,14 +45,16 @@ fun WeatherTempTrendGraphic(
                     .padding(horizontal = 16.dp)
                     .padding(start = 24.dp)
             )
-            Text(
-                text = "Тренд: " + when {
-                    data.last().temperature > data.first().temperature -> "рост"
-                    data.last().temperature < data.first().temperature -> "падение"
-                    else -> "стабильность"
-                },
-                style = MaterialTheme.typography.titleSmall,
-            )
+            if (data.isNotEmpty()) {
+                Text(
+                    text = "Тренд: " + when {
+                        data.last().temperature > data.first().temperature -> "рост"
+                        data.last().temperature < data.first().temperature -> "падение"
+                        else -> "стабильность"
+                    },
+                    style = MaterialTheme.typography.titleSmall,
+                )
+            }
         }
     }
 }

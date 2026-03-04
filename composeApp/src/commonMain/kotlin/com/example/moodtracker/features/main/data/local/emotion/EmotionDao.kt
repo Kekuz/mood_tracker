@@ -15,7 +15,7 @@ interface EmotionDao {
     suspend fun saveEmotion(model: EmotionDbModel)
 
     @Query("SELECT * FROM emotion WHERE date = :date")
-    fun getEmotion(date: String): Flow<EmotionDbModel?>
+    fun getEmotion(date: LocalDate): Flow<EmotionDbModel?>
 
     @Query("SELECT * FROM emotion")
     fun getAllEmotions(): Flow<List<EmotionDbModel>>

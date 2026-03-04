@@ -176,6 +176,7 @@ fun MainScreen(
                 currentChosenEmotion = uiState.value.chosenEmotion
             )
             MoodTrackerTextField(
+                enabled = uiState.value.isFillingsTextFieldValueEnabled,
                 modifier = Modifier
                     .padding(horizontal = 24.dp),
                 labelText = "Как вы себя чувствуете?",
@@ -190,19 +191,21 @@ fun MainScreen(
                     imeAction = ImeAction.Done
                 ),
                 trailingIcon = {
-                    IconButton(
-                        onClick = {
-                            onSaveEmotionsClick {
-                                keyboardController?.hide()
-                                focusManager.clearFocus()
+                    if (uiState.value.isFillingsTextFieldValueEnabled){
+                        IconButton(
+                            onClick = {
+                                onSaveEmotionsClick {
+                                    keyboardController?.hide()
+                                    focusManager.clearFocus()
+                                }
                             }
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.Send,
+                                contentDescription = "send",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
                         }
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.Send,
-                            contentDescription = "send",
-                            tint = MaterialTheme.colorScheme.primary
-                        )
                     }
                 },
                 leadingIcon = {

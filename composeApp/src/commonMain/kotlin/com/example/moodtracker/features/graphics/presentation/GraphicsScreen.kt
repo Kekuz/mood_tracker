@@ -103,12 +103,14 @@ fun GraphicsScreen(
                     emotionsCount = uiState.value.allEmotionsCount,
                 )
             }
-            WeatherTempTrendGraphic(
-                data = uiState.value.lineChartDayPointsList,
-                maxValue = uiState.value.lineChartDayPointMaxValue,
-                minValue = uiState.value.lineChartDayPointMinValue,
-                modifier = Modifier.padding(16.dp)
-            )
+            if (uiState.value.lineChartDayPointsList.size > 2) {
+                WeatherTempTrendGraphic(
+                    data = uiState.value.lineChartDayPointsList,
+                    maxValue = uiState.value.lineChartDayPointMaxValue,
+                    minValue = uiState.value.lineChartDayPointMinValue,
+                    modifier = Modifier.padding(16.dp)
+                )
+            }
         }
     }
 }

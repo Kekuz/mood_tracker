@@ -8,6 +8,8 @@ import com.example.moodtracker.features.login.domain.UserRepository
 import com.example.moodtracker.features.main.domain.emotion.Emotion
 import com.example.moodtracker.features.main.domain.emotion.EmotionModel
 import com.example.moodtracker.features.main.domain.emotion.EmotionRepository
+import com.example.moodtracker.features.main.domain.fillings.FillingModel
+import com.example.moodtracker.features.main.domain.fillings.FillingRepository
 import com.example.moodtracker.features.main.domain.weather.Measurement
 import com.example.moodtracker.features.main.domain.weather.WeatherRepository
 import com.example.moodtracker.features.main.presentation.mock.mockEmotionModels
@@ -23,15 +25,17 @@ class MainViewModel(
     private val userRepository: UserRepository,
     private val weatherRepository: WeatherRepository,
     private val emotionRepository: EmotionRepository,
+    private val fillingRepository: FillingRepository,
 ) : ViewModel() {
     private val _uiState: MutableStateFlow<MainUiState> = MutableStateFlow(MainUiState())
     val uiState = _uiState.asStateFlow()
 
     init {
         observeUser()
-        //addMockEmotionAndWeather()
+        // addMockEmotionAndWeather()
         observeWeather()
         observeEmotions()
+        observeFilling()
     }
 
     // Load mockup data
@@ -39,6 +43,29 @@ class MainViewModel(
         viewModelScope.launch {
             emotionRepository.upsertEmotions(mockEmotionModels)
             weatherRepository.upsertWeather(mockSummerWeatherForecast)
+        }
+    }
+
+    private fun observeFilling() {
+        viewModelScope.launch {
+            fillingRepository.getFilling(getToday()).onStart {
+                _uiState.update { it.copy(visibleState = MainUiState.VisibleState.Loading) }
+            }.collect { filling ->
+                if (filling == null) {
+                    _uiState.update {
+                        it.copy(
+                            isFillingsTextFieldValueEnabled = true,
+                        )
+                    }
+                } else {
+                    _uiState.update {
+                        it.copy(
+                            fillingsTextFieldValue = filling.filling,
+                            isFillingsTextFieldValueEnabled = false,
+                        )
+                    }
+                }
+            }
         }
     }
 
@@ -129,10 +156,12 @@ class MainViewModel(
     }
 
     fun onTodayEmotionChooseClick(emotion: Emotion) {
-        _uiState.update {
-            it.copy(
-                chosenEmotion = emotion
+        viewModelScope.launch {
+            val emotionModel = EmotionModel(
+                emotion = emotion,
+                date = getToday()
             )
+            emotionRepository.upsertEmotion(emotionModel)
         }
     }
 
@@ -147,16 +176,15 @@ class MainViewModel(
     fun onSaveEmotionsClick(onSuccessAction: () -> Unit) {
         viewModelScope.launch {
             val state = uiState.value
-            if (state.chosenEmotion == null || state.fillingsTextFieldValue.isBlank()) {
+            if (state.fillingsTextFieldValue.isBlank()) {
                 // TODO сделать реакцию на ошибку
-                Logger.d { "Saving emotions error, chosen emotion or fillings are not exist" }
+                Logger.d { "Saving filling error, chosen filling is not exist" }
             } else {
-                val emotionModel = EmotionModel(
-                    emotion = state.chosenEmotion,
-                    fillings = state.fillingsTextFieldValue,
-                    date = getToday()
+                val filling = FillingModel(
+                    filling = state.fillingsTextFieldValue,
+                    date = getToday(),
                 )
-                emotionRepository.upsertEmotion(emotionModel)
+                fillingRepository.upsertFilling(filling)
                 onSuccessAction()
             }
         }

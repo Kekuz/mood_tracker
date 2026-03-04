@@ -15,6 +15,7 @@ data class MainUiState(
     val fillingsTextFieldValue: String = "",
     val chosenEmotion: Emotion? = null,
     val isWeatherLoading: Boolean = true,
+    val isFillingsTextFieldValueEnabled: Boolean = true,
 ) {
     enum class VisibleState {
         Idle,
