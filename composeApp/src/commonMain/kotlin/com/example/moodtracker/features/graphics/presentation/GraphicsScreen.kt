@@ -31,7 +31,7 @@ import com.example.moodtracker.features.graphics.domain.EmotionCountModel
 import com.example.moodtracker.features.graphics.domain.LineChartDayPoint
 import com.example.moodtracker.features.graphics.presentation.composables.AverageMoodForWeather
 import com.example.moodtracker.features.graphics.presentation.composables.EmotionRatioGraphic
-import com.example.moodtracker.features.graphics.presentation.composables.lineChart.EmotionalTrendBlock
+import com.example.moodtracker.features.graphics.presentation.composables.lineChart.WeatherTempTrendGraphic
 import com.example.moodtracker.features.main.domain.emotion.Emotion
 import com.example.moodtracker.ui.components.TopBarBottom
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
@@ -103,7 +103,7 @@ fun GraphicsScreen(
                     emotionsCount = uiState.value.allEmotionsCount,
                 )
             }
-            EmotionalTrendBlock(
+            WeatherTempTrendGraphic(
                 data = uiState.value.lineChartDayPointsList,
                 maxValue = uiState.value.lineChartDayPointMaxValue,
                 minValue = uiState.value.lineChartDayPointMinValue,
