@@ -29,8 +29,8 @@ fun WeatherTempTrendGraphic(
         ) {
 
             Text(
-                text = "Общий эмоциональный тренд",
-                style = MaterialTheme.typography.titleMedium,
+                text = "График зависимости настроения от погоды",
+                style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
 
@@ -51,7 +51,7 @@ fun WeatherTempTrendGraphic(
                     data.last().temperature < data.first().temperature -> "падение"
                     else -> "стабильность"
                 },
-                style = MaterialTheme.typography.titleMedium
+                style = MaterialTheme.typography.titleSmall,
             )
         }
     }
