@@ -1,4 +1,4 @@
-package com.example.moodtracker.features.graphics.presentation.composables
+package com.example.moodtracker.features.graphics.presentation.composables.lineChart
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Column
@@ -10,7 +10,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -19,7 +18,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.example.moodtracker.core.createRange
-import com.example.moodtracker.features.graphics.domain.WeeklyTrendPoint
+import com.example.moodtracker.features.graphics.domain.LineChartDayPoint
 import com.example.moodtracker.features.main.domain.emotion.Emotion
 import com.example.moodtracker.features.main.domain.emotion.getBitmapImage
 import com.example.moodtracker.ui.components.MoodTrackerCard
@@ -29,7 +28,7 @@ import kotlin.math.roundToInt
 @Composable
 fun EmotionalTrendBlock(
     modifier: Modifier = Modifier,
-    data: List<WeeklyTrendPoint>,
+    data: List<LineChartDayPoint>,
     minValue: Float,
     maxValue: Float,
 ) {
@@ -70,7 +69,7 @@ fun EmotionalTrendBlock(
 
 @Composable
 fun LineChart(
-    data: List<WeeklyTrendPoint>,
+    data: List<LineChartDayPoint>,
     minValue: Float,
     maxValue: Float,
     modifier: Modifier = Modifier
@@ -82,7 +81,7 @@ fun LineChart(
     val smileImageScale = 0.5f
 
     val textStyle =
-        MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onBackground)
+        MaterialTheme.typography.bodyMedium.copy(color = onBackgroundColor)
 
     Canvas(modifier = modifier) {
         if (data.isEmpty()) return@Canvas
@@ -106,14 +105,14 @@ fun LineChart(
             lineTo(size.width + sizeT, size.height)
             lineTo(size.width, size.height + sizeT)
             close()
-        }, Color.Black)
+        }, onBackgroundColor)
 
         drawPath(Path().apply {
             moveTo(0f, 0f)
             lineTo(-sizeT, sizeT)
             lineTo(sizeT, sizeT)
             close()
-        }, Color.Black)
+        }, onBackgroundColor)
 
         drawLine(
             color = onBackgroundColor,
@@ -188,13 +187,13 @@ private fun Preview() {
     MoodTrackerTheme {
         EmotionalTrendBlock(
             data = listOf(
-                WeeklyTrendPoint("Пн", 3.2f, Emotion.HAPPINESS),
-                WeeklyTrendPoint("Вт", 3.8f, Emotion.ANGER),
-                WeeklyTrendPoint("Ср", 1f, Emotion.NEUTRAL),
-                WeeklyTrendPoint("Чт", 5f, Emotion.HAPPINESS),
-                WeeklyTrendPoint("Пт", 4.3f, Emotion.ANXIETY),
-                WeeklyTrendPoint("Сб", 3.0f, Emotion.NEUTRAL),
-                WeeklyTrendPoint("Вс", 3.7f, Emotion.SADNESS),
+                LineChartDayPoint("Пн", 3.2f, Emotion.HAPPINESS),
+                LineChartDayPoint("Вт", 3.8f, Emotion.ANGER),
+                LineChartDayPoint("Ср", 1f, Emotion.NEUTRAL),
+                LineChartDayPoint("Чт", 5f, Emotion.HAPPINESS),
+                LineChartDayPoint("Пт", 4.3f, Emotion.ANXIETY),
+                LineChartDayPoint("Сб", 3.0f, Emotion.NEUTRAL),
+                LineChartDayPoint("Вс", 3.7f, Emotion.SADNESS),
             ),
             minValue = 1f,
             maxValue = 5f

@@ -4,10 +4,12 @@ import com.example.moodtracker.features.graphics.domain.EmotionWithPercentModel
 import com.example.moodtracker.features.graphics.domain.AverageEmotionForWeatherGraphicInfo
 import com.example.moodtracker.features.graphics.domain.EmotionCountModel
 import com.example.moodtracker.features.graphics.domain.GraphicsRepository
+import com.example.moodtracker.features.graphics.domain.LineChartDayPoint
 import com.example.moodtracker.features.main.domain.emotion.EmotionRepository
 import com.example.moodtracker.features.main.domain.weather.simplifyWeatherDescription
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.datetime.LocalDate
 
 class GraphicsRepositoryImpl(
     private val emotionRepository: EmotionRepository,
@@ -56,6 +58,9 @@ class GraphicsRepositoryImpl(
 
     override fun emotionRatio(): Flow<List<EmotionCountModel>> =
         emotionRepository.getEmotionRatioFlow()
+
+    override fun getLineChartDayPointList(dateFrom: LocalDate): Flow<List<LineChartDayPoint>> =
+        emotionRepository.getLineChartDayPointList(dateFrom)
 
     companion object {
         private const val TOP_COUNT_EMOTIONS_IN_WEATHER_DESCRIPTION = 3

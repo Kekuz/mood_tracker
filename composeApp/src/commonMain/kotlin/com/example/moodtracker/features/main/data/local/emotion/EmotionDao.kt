@@ -7,6 +7,7 @@ import androidx.room.Upsert
 import com.example.moodtracker.features.graphics.data.local.EmotionCountDbModel
 import com.example.moodtracker.features.graphics.data.local.EmotionWithWeatherDbModel
 import kotlinx.coroutines.flow.Flow
+import kotlinx.datetime.LocalDate
 
 @Dao
 interface EmotionDao {
@@ -35,4 +36,14 @@ interface EmotionDao {
         """
     )
     fun getEmotionRatio(): Flow<List<EmotionCountDbModel>>
+
+    @Transaction
+    @Query(
+        """
+        SELECT * FROM emotion e
+            WHERE e.date >= :dateFrom
+            ORDER BY e.date ASC
+        """
+    )
+    fun getEmotionWithWeatherDbModelsFromDateFlow(dateFrom: LocalDate): Flow<List<EmotionWithWeatherDbModel>>
 }

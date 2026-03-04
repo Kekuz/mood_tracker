@@ -2,7 +2,9 @@ package com.example.moodtracker.features.graphics.data.local
 
 import androidx.room.Embedded
 import androidx.room.Relation
+import com.example.moodtracker.core.shortNameRus
 import com.example.moodtracker.features.graphics.domain.EmotionWithWeatherModel
+import com.example.moodtracker.features.graphics.domain.LineChartDayPoint
 import com.example.moodtracker.features.main.data.local.emotion.EmotionDbModel
 import com.example.moodtracker.features.main.data.local.emotion.toEmotionModel
 import com.example.moodtracker.features.main.data.local.weather.WeatherDbModel
@@ -29,3 +31,15 @@ fun EmotionWithWeatherDbModel.toEmotionWithWeatherModel() =
 
 fun List<EmotionWithWeatherDbModel>.toEmotionWithWeatherModelList() =
     mapNotNull { it.toEmotionWithWeatherModel() }
+
+fun EmotionWithWeatherDbModel.toLineChartDayPoint(): LineChartDayPoint? =
+    if (weather != null && weather.weatherTemp?.toFloat() != null) {
+        LineChartDayPoint(
+            emotion = emotion.toEmotionModel().emotion,
+            temperature = weather.weatherTemp.toFloat(),
+            dayLabel = emotion.date.dayOfWeek.shortNameRus()
+        )
+    } else null
+
+fun List<EmotionWithWeatherDbModel>.toLineChartDayPointList() =
+    mapNotNull { it.toLineChartDayPoint() }

@@ -28,10 +28,10 @@ import androidx.compose.ui.unit.dp
 import com.example.moodtracker.features.graphics.domain.EmotionWithPercentModel
 import com.example.moodtracker.features.graphics.domain.AverageEmotionForWeatherGraphicInfo
 import com.example.moodtracker.features.graphics.domain.EmotionCountModel
-import com.example.moodtracker.features.graphics.domain.WeeklyTrendPoint
+import com.example.moodtracker.features.graphics.domain.LineChartDayPoint
 import com.example.moodtracker.features.graphics.presentation.composables.AverageMoodForWeather
 import com.example.moodtracker.features.graphics.presentation.composables.EmotionRatioGraphic
-import com.example.moodtracker.features.graphics.presentation.composables.EmotionalTrendBlock
+import com.example.moodtracker.features.graphics.presentation.composables.lineChart.EmotionalTrendBlock
 import com.example.moodtracker.features.main.domain.emotion.Emotion
 import com.example.moodtracker.ui.components.TopBarBottom
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
@@ -104,17 +104,9 @@ fun GraphicsScreen(
                 )
             }
             EmotionalTrendBlock(
-                data = listOf(
-                    WeeklyTrendPoint("Пн", 3.2f, Emotion.HAPPINESS),
-                    WeeklyTrendPoint("Вт", 3.8f, Emotion.ANGER),
-                    WeeklyTrendPoint("Ср", 2.9f, Emotion.NEUTRAL),
-                    WeeklyTrendPoint("Чт", 4.1f, Emotion.HAPPINESS),
-                    WeeklyTrendPoint("Пт", 4.3f, Emotion.ANXIETY),
-                    WeeklyTrendPoint("Сб", 4.0f, Emotion.NEUTRAL),
-                    WeeklyTrendPoint("Вс", 3.7f, Emotion.SADNESS),
-                ),
-                maxValue = 5f,
-                minValue = 1f,
+                data = uiState.value.lineChartDayPointsList,
+                maxValue = uiState.value.lineChartDayPointMaxValue,
+                minValue = uiState.value.lineChartDayPointMinValue,
                 modifier = Modifier.padding(16.dp)
             )
         }
@@ -129,6 +121,17 @@ private fun Preview() {
             uiState = mutableStateOf(
                 GraphicsUiState(
                     visibleState = GraphicsUiState.VisibleState.Idle,
+                    lineChartDayPointsList = listOf(
+                        LineChartDayPoint("Пн", 3.2f, Emotion.HAPPINESS),
+                        LineChartDayPoint("Вт", 3.8f, Emotion.ANGER),
+                        LineChartDayPoint("Ср", 2.9f, Emotion.NEUTRAL),
+                        LineChartDayPoint("Чт", 4.1f, Emotion.HAPPINESS),
+                        LineChartDayPoint("Пт", 4.3f, Emotion.ANXIETY),
+                        LineChartDayPoint("Сб", 4.0f, Emotion.NEUTRAL),
+                        LineChartDayPoint("Вс", 3.7f, Emotion.SADNESS),
+                    ),
+                    lineChartDayPointMaxValue = 5f,
+                    lineChartDayPointMinValue = 1f,
                     allEmotionsCount = 15,
                     averageMoodForWeather = mapOf(
                         "Ясно" to AverageEmotionForWeatherGraphicInfo(

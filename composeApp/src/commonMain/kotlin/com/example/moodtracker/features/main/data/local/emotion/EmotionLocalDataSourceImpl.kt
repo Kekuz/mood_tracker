@@ -3,6 +3,7 @@ package com.example.moodtracker.features.main.data.local.emotion
 import co.touchlab.kermit.Logger
 import com.example.moodtracker.features.graphics.data.local.toEmotionCountModelList
 import com.example.moodtracker.features.graphics.data.local.toEmotionWithWeatherModelList
+import com.example.moodtracker.features.graphics.data.local.toLineChartDayPointList
 import com.example.moodtracker.features.main.domain.emotion.EmotionLocalDataSource
 import com.example.moodtracker.features.main.domain.emotion.EmotionModel
 import kotlinx.coroutines.flow.first
@@ -38,4 +39,6 @@ class EmotionLocalDataSourceImpl(
     override fun getEmotionRatioFlow() =
         dao.getEmotionRatio().map { it.toEmotionCountModelList() }
 
+    override fun getLineChartDayPointList(dateFrom: LocalDate) =
+        dao.getEmotionWithWeatherDbModelsFromDateFlow(dateFrom).map { it.toLineChartDayPointList() }
 }

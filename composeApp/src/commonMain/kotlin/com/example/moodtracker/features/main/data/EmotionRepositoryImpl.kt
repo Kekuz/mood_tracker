@@ -1,6 +1,7 @@
 package com.example.moodtracker.features.main.data
 
 import co.touchlab.kermit.Logger
+import com.example.moodtracker.features.graphics.domain.LineChartDayPoint
 import com.example.moodtracker.features.main.domain.emotion.EmotionLocalDataSource
 import com.example.moodtracker.features.main.domain.emotion.EmotionModel
 import com.example.moodtracker.features.main.domain.emotion.EmotionRepository
@@ -34,4 +35,7 @@ class EmotionRepositoryImpl(
 
     override fun getEmotionRatioFlow() =
         localDataSourceImpl.getEmotionRatioFlow()
+
+    override fun getLineChartDayPointList(dateFrom: LocalDate): Flow<List<LineChartDayPoint>> =
+        localDataSourceImpl.getLineChartDayPointList(dateFrom)
 }
