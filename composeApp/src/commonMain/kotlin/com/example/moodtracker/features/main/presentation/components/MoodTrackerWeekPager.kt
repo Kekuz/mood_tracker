@@ -27,6 +27,7 @@ import kotlinx.datetime.plus
 
 @Composable
 fun MoodTrackerWeekPager(
+    modifier: Modifier = Modifier,
     today: LocalDate,
     emotionDateRelations: Map<LocalDate, Emotion>,
     onCurrentDateClick: () -> Unit,
@@ -46,7 +47,7 @@ fun MoodTrackerWeekPager(
         currentWeekStart.plus(offset * 7, DateTimeUnit.DAY)
     }
 
-    Column {
+    Column(modifier) {
         Text(
             text = currentWeekStartDayForTitle.month.nameRus(),
             style = MaterialTheme.typography.titleMedium,
