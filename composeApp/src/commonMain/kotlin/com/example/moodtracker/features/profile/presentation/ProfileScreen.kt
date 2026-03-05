@@ -51,6 +51,7 @@ import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDo
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 import moodtracker.composeapp.generated.resources.Res
 import moodtracker.composeapp.generated.resources.logo
+import moodtracker.composeapp.generated.resources.neutral_and_fog
 import org.jetbrains.compose.resources.painterResource
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -138,16 +139,15 @@ fun ProfileScreen(
                 ) {
                     //TODO: AsyncImage from files
                     Image(
-                        painter = painterResource(Res.drawable.logo),
+                        painter = painterResource(Res.drawable.neutral_and_fog),
                         contentDescription = "profileAvatar",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .padding(bottom = 2.dp, top = 16.dp)
-                            .clip(CircleShape)
                             .size(100.dp)
+                            .clip(CircleShape)
                             .clickable { onAddMockData() }
                             .background(MaterialTheme.colorScheme.surfaceVariant)
-                            .padding(12.dp),
                         //placeholder = painterResource(Res.drawable.ic_profile),
                     )
 
