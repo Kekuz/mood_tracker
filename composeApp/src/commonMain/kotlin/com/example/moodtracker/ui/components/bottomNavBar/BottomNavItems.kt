@@ -20,7 +20,7 @@ enum class BottomNavItems(
 ) {
     GraphicsNavItem(
         icon = Res.drawable.ic_graphics,
-        label = "Статистика",
+        label = "Графики",
         route = GraphicsScreen::class.qualifiedName ?: "",
     ),
     MainNavItem(

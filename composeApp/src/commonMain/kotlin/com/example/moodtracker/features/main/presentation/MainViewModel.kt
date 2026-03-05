@@ -175,6 +175,10 @@ class MainViewModel(
         }
     }
 
+    fun onAiAnswerAnimationEnded() {
+        _uiState.update { it.copy(animateAiAdvice = false) }
+    }
+
     fun onSaveEmotionsClick(onSuccessAction: () -> Unit) {
         viewModelScope.launch {
             val state = uiState.value

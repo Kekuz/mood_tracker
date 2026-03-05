@@ -24,6 +24,7 @@ fun AiAnswerBlock(
     modifier: Modifier = Modifier,
     animate: Boolean,
     text: String?,
+    onAnimationEnded: () -> Unit,
 ) {
     if (text.isNullOrBlank()) return
 
@@ -44,6 +45,7 @@ fun AiAnswerBlock(
             delay(Random.nextLong(160,200))
             visibleWords = index + 1
         }
+        onAnimationEnded()
     }
 
 
@@ -77,6 +79,7 @@ private fun Preview() {
         AiAnswerBlock(
             modifier = Modifier.fillMaxWidth(),
             animate = true,
+            onAnimationEnded = {},
             text = "Понимаю, как тяжело сейчас, и ваш опыт полностью важен. Давайте вместе сделаем несколько медленных вдохов и выдох, чтобы немного успокоить мысли. Если захотите поговорить ещё, я всегда рядом."
         )
     }

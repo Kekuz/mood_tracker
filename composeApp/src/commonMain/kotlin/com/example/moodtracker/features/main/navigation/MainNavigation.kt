@@ -26,7 +26,8 @@ fun NavGraphBuilder.mainScreen(navController: NavController) {
             onCurrentDateClick = viewModel::onCurrentDateClick,
             onTodayEmotionChooseClick = viewModel::onTodayEmotionChooseClick,
             onFillingValueChange = viewModel::onFillingValueChange,
-            onSaveEmotionsClick = viewModel::onSaveEmotionsClick
+            onSaveEmotionsClick = viewModel::onSaveEmotionsClick,
+            onAiAnswerAnimationEnded = viewModel::onAiAnswerAnimationEnded
         )
     }
 }

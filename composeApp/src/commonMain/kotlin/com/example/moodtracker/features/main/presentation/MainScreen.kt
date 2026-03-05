@@ -77,6 +77,7 @@ fun MainScreen(
     onTodayEmotionChooseClick: (Emotion) -> Unit,
     onFillingValueChange: (String) -> Unit,
     onSaveEmotionsClick: (() -> Unit) -> Unit,
+    onAiAnswerAnimationEnded: () -> Unit,
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val collapsedFraction = scrollBehavior.state.collapsedFraction
@@ -266,6 +267,7 @@ fun MainScreen(
                         .padding(horizontal = 16.dp),
                     animate = uiState.value.animateAiAdvice,
                     text = uiState.value.aiAdvice,
+                    onAnimationEnded = onAiAnswerAnimationEnded,
                 )
             }
 
@@ -308,7 +310,8 @@ private fun Preview() {
             onCurrentDateClick = {},
             onTodayEmotionChooseClick = {},
             onFillingValueChange = {},
-            onSaveEmotionsClick = {}
+            onSaveEmotionsClick = {},
+            onAiAnswerAnimationEnded = {}
         )
     }
 }
