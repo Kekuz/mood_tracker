@@ -17,6 +17,6 @@ class FillingLocalDataSourceImpl(
     override fun getFilling(date: LocalDate): Flow<FillingModel?> =
         dao.getFilling(date).map { it?.toFillingModel() }
 
-    override fun saveAiAdviceForDate(advice: String, date: LocalDate) =
+    override suspend fun saveAiAdviceForDate(advice: String, date: LocalDate) =
         dao.saveAiAdviceForDate(advice, date)
 }

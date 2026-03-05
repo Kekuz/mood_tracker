@@ -13,14 +13,22 @@ val getMockCitiesForDropDownMenu = listOf(
     ),
     MoodTrackerDropDownTextOption(
         id = "3",
-        title = "Санкт-Петербург"
+        title = "Астрахань"
     ),
     MoodTrackerDropDownTextOption(
         id = "4",
-        title = "Калининград"
+        title = "Лондон"
     ),
     MoodTrackerDropDownTextOption(
         id = "5",
-        title = "Новороссийск"
-    )
+        title = "Владивосток"
+    ),
+    MoodTrackerDropDownTextOption(
+        id = "6",
+        title = "Мурманск"
+    ),
+    MoodTrackerDropDownTextOption(
+        id = "7",
+        title = "Оймякон"
+    ),
 )

@@ -61,7 +61,6 @@ import com.example.moodtracker.features.main.presentation.components.MoodTracker
 import com.example.moodtracker.features.main.presentation.components.WeatherBlock
 import com.example.moodtracker.features.main.presentation.components.WeatherBlockWithCharacter
 import com.example.moodtracker.ui.components.MoodTrackerTextField
-import com.example.moodtracker.ui.components.TopBarBottom
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.minus

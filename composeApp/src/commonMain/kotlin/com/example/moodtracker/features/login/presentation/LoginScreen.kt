@@ -1,5 +1,6 @@
 package com.example.moodtracker.features.login.presentation
 
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -19,15 +20,19 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.tooling.preview.Preview
@@ -35,7 +40,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.moodtracker.ui.components.MoodTrackerButton
 import com.example.moodtracker.ui.components.MoodTrackerTextField
-import com.example.moodtracker.ui.components.TopBarBottom
 import com.example.moodtracker.ui.components.datePicker.MoodTrackerDatePickerDialog
 import com.example.moodtracker.ui.components.datePicker.getMoodTrackerDatePickerState
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextField
@@ -56,10 +60,26 @@ fun LoginScreen(
     showDatePickerDialog: () -> Unit,
     resetState: () -> Unit,
 ) {
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+    val collapsedFraction = scrollBehavior.state.collapsedFraction
+    val shape by animateDpAsState(
+        targetValue = 24.dp * (1f - collapsedFraction),
+        label = ""
+    )
     Scaffold(
+        modifier = Modifier
+            .nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            Column {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                color = MaterialTheme.colorScheme.primary,
+                shape = RoundedCornerShape(
+                    bottomStart = shape,
+                    bottomEnd = shape
+                ),
+                tonalElevation = 4.dp
+            ) {
                 TopAppBar(
                     title = {
                         Text(
@@ -69,11 +89,12 @@ fun LoginScreen(
                             modifier = Modifier.padding(start = 16.dp)
                         )
                     },
+                    scrollBehavior = scrollBehavior,
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.primary
+                        containerColor = Color.Transparent,
+                        scrolledContainerColor = Color.Transparent
                     )
                 )
-                TopBarBottom()
             }
 
         },
@@ -94,7 +115,6 @@ fun LoginScreen(
             }
         }
     ) { innerPadding ->
-        val scrollState = rememberScrollState()
         val keyboardController = LocalSoftwareKeyboardController.current
 
 
@@ -105,7 +125,8 @@ fun LoginScreen(
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
-                .verticalScroll(scrollState)
+                .nestedScroll(scrollBehavior.nestedScrollConnection)
+                .verticalScroll(rememberScrollState())
                 .pointerInput(Unit) {
                     detectTapGestures(onTap = {
                         keyboardController?.hide()
@@ -119,7 +140,7 @@ fun LoginScreen(
                     style = MaterialTheme.typography.titleLarge,
                     fontSize = 28.sp,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(horizontal = 24.dp)
+                    modifier = Modifier.padding(horizontal = 24.dp).padding(top = 16.dp)
                 )
                 Text(
                     text = "MoodTracker,",

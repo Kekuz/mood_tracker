@@ -1,5 +1,6 @@
 package com.example.moodtracker.features.profile.presentation
 
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -13,21 +14,26 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -37,7 +43,6 @@ import com.example.moodtracker.ui.components.MoodTrackerButton
 import com.example.moodtracker.ui.components.MoodTrackerCardElement
 import com.example.moodtracker.ui.components.MoodTrackerDialog
 import com.example.moodtracker.ui.components.MoodTrackerTextField
-import com.example.moodtracker.ui.components.TopBarBottom
 import com.example.moodtracker.ui.components.datePicker.MoodTrackerDatePickerDialog
 import com.example.moodtracker.ui.components.datePicker.getMoodTrackerDatePickerState
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextField
@@ -63,10 +68,26 @@ fun ProfileScreen(
     onDeleteProfileClick: () -> Unit,
     showConfirmDeletingProfileDialog: () -> Unit,
 ) {
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+    val collapsedFraction = scrollBehavior.state.collapsedFraction
+    val shape by animateDpAsState(
+        targetValue = 24.dp * (1f - collapsedFraction),
+        label = ""
+    )
     Scaffold(
+        modifier = Modifier
+            .nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            Column {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                color = MaterialTheme.colorScheme.primary,
+                shape = RoundedCornerShape(
+                    bottomStart = shape,
+                    bottomEnd = shape
+                ),
+                tonalElevation = 4.dp
+            ) {
                 TopAppBar(
                     title = {
                         Text(
@@ -76,17 +97,17 @@ fun ProfileScreen(
                             modifier = Modifier.padding(start = 16.dp)
                         )
                     },
+                    scrollBehavior = scrollBehavior,
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.primary
+                        containerColor = Color.Transparent,
+                        scrolledContainerColor = Color.Transparent
                     )
                 )
-                TopBarBottom()
             }
 
         },
         contentWindowInsets = WindowInsets()
     ) { innerPadding ->
-        val scrollState = rememberScrollState()
         val keyboardController = LocalSoftwareKeyboardController.current
 
 
@@ -97,7 +118,8 @@ fun ProfileScreen(
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
-                .verticalScroll(scrollState)
+                .nestedScroll(scrollBehavior.nestedScrollConnection)
+                .verticalScroll(rememberScrollState())
                 .pointerInput(Unit) {
                     detectTapGestures(onTap = {
                         keyboardController?.hide()
@@ -118,7 +140,7 @@ fun ProfileScreen(
                         contentDescription = "profileAvatar",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
-                            .padding(bottom = 2.dp)
+                            .padding(bottom = 2.dp, top = 16.dp)
                             .clip(CircleShape)
                             .size(100.dp)
                             .background(MaterialTheme.colorScheme.surfaceVariant)
@@ -128,7 +150,7 @@ fun ProfileScreen(
 
                     TextButton(
                         onClick = { /* TODO сделать камера пикер */ },
-                        modifier = Modifier.padding(bottom = 42.dp)
+                        modifier = Modifier.padding(bottom = 16.dp)
                     ) {
                         Text(
                             text = "Изменить аватар",

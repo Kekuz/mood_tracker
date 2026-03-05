@@ -38,7 +38,6 @@ import com.example.moodtracker.features.graphics.presentation.composables.Averag
 import com.example.moodtracker.features.graphics.presentation.composables.EmotionRatioGraphic
 import com.example.moodtracker.features.graphics.presentation.composables.lineChart.WeatherTempTrendGraphic
 import com.example.moodtracker.features.main.domain.emotion.Emotion
-import com.example.moodtracker.ui.components.TopBarBottom
 import com.example.moodtracker.ui.theme.MoodTrackerTheme
 
 @OptIn(ExperimentalMaterial3Api::class)

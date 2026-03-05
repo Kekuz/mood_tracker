@@ -21,5 +21,5 @@ interface FillingDao {
             WHERE date = :date
     """
     )
-    fun saveAiAdviceForDate(advice: String, date: LocalDate)
+    suspend fun saveAiAdviceForDate(advice: String, date: LocalDate)
 }
