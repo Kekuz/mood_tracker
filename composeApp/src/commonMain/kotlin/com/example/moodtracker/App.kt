@@ -1,5 +1,8 @@
 package com.example.moodtracker
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -45,6 +48,19 @@ fun App() {
             NavHost(
                 navController = navController,
                 startDestination = startDestination,
+                enterTransition = {
+                    fadeIn(animationSpec = tween(0))
+                },
+                exitTransition = {
+                    fadeOut(animationSpec = tween(0))
+                },
+                popEnterTransition = {
+                    fadeIn(animationSpec = tween(0))
+                },
+                popExitTransition = {
+                    fadeOut(animationSpec = tween(0))
+                },
+                sizeTransform = null
             ) {
                 // login screen
                 loginScreen(navController)
