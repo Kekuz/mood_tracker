@@ -3,6 +3,7 @@ package com.example.moodtracker.features.profile.presentation
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -67,6 +68,7 @@ fun ProfileScreen(
     resetState: () -> Unit,
     onDeleteProfileClick: () -> Unit,
     showConfirmDeletingProfileDialog: () -> Unit,
+    onAddMockData: () -> Unit,
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val collapsedFraction = scrollBehavior.state.collapsedFraction
@@ -134,8 +136,8 @@ fun ProfileScreen(
                     modifier = Modifier
                         .fillMaxSize()
                 ) {
-
-                    Image(//AsyncImage
+                    //TODO: AsyncImage from files
+                    Image(
                         painter = painterResource(Res.drawable.logo),
                         contentDescription = "profileAvatar",
                         contentScale = ContentScale.Crop,
@@ -143,6 +145,7 @@ fun ProfileScreen(
                             .padding(bottom = 2.dp, top = 16.dp)
                             .clip(CircleShape)
                             .size(100.dp)
+                            .clickable { onAddMockData() }
                             .background(MaterialTheme.colorScheme.surfaceVariant)
                             .padding(12.dp),
                         //placeholder = painterResource(Res.drawable.ic_profile),
@@ -281,7 +284,8 @@ private fun Preview() {
             showDatePickerDialog = {},
             resetState = {},
             showConfirmDeletingProfileDialog = {},
-            onDeleteProfileClick = {}
+            onDeleteProfileClick = {},
+            onAddMockData = {}
         )
     }
 }

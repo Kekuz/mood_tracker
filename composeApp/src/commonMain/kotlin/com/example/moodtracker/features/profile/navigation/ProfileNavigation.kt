@@ -33,7 +33,8 @@ fun NavGraphBuilder.profileScreen(navController: NavController) {
             onConfirmCityChange = viewModel::onConfirmCityChange,
             onNameFieldChangeClick = viewModel::onNameFieldChangeClick,
             onCityFieldChangeClick = viewModel::onCityFieldChangeClick,
-            showConfirmDeletingProfileDialog = viewModel::showConfirmDeletingProfileDialog
+            showConfirmDeletingProfileDialog = viewModel::showConfirmDeletingProfileDialog,
+            onAddMockData = viewModel::addMockEmotionAndWeather
         )
     }
 }

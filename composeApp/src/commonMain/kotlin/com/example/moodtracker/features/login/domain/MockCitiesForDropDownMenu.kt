@@ -17,7 +17,7 @@ val getMockCitiesForDropDownMenu = listOf(
     ),
     MoodTrackerDropDownTextOption(
         id = "4",
-        title = "Лондон"
+        title = "Сочи"
     ),
     MoodTrackerDropDownTextOption(
         id = "5",

@@ -6,6 +6,10 @@ import com.example.moodtracker.core.DATE_PATTERN
 import com.example.moodtracker.core.formatted
 import com.example.moodtracker.features.login.domain.UserRepository
 import com.example.moodtracker.features.login.domain.getMockCitiesForDropDownMenu
+import com.example.moodtracker.features.main.domain.emotion.EmotionRepository
+import com.example.moodtracker.features.main.domain.weather.WeatherRepository
+import com.example.moodtracker.features.main.presentation.mock.mockAutumnWeatherForecast
+import com.example.moodtracker.features.main.presentation.mock.mockEmotionModels
 import com.example.moodtracker.ui.components.dropDownTextField.MoodTrackerDropDownTextOption
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,6 +22,8 @@ import kotlin.time.Instant
 
 class ProfileViewModel(
     private val userRepository: UserRepository,
+    private val weatherRepository: WeatherRepository,
+    private val emotionRepository: EmotionRepository,
 ) : ViewModel() {
     private val _uiState: MutableStateFlow<ProfileUiState> = MutableStateFlow(ProfileUiState())
     val uiState = _uiState.asStateFlow()
@@ -29,6 +35,14 @@ class ProfileViewModel(
             )
         }
         observeUserProfile()
+    }
+
+    // загрузить моковые данные для удобства демонстрации
+    fun addMockEmotionAndWeather() {
+        viewModelScope.launch {
+            emotionRepository.upsertEmotions(mockEmotionModels)
+            weatherRepository.upsertWeather(mockAutumnWeatherForecast)
+        }
     }
 
     fun logout() {
