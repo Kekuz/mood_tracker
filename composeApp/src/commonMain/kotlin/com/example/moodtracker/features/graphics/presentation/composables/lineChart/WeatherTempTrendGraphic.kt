@@ -29,7 +29,7 @@ fun WeatherTempTrendGraphic(
         ) {
 
             Text(
-                text = "График зависимости настроения от погоды",
+                text = "График зависимости настроения от температуры",
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
