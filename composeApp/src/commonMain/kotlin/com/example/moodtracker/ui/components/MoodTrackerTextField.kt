@@ -1,0 +1,97 @@
+package com.example.moodtracker.ui.components
+
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.example.moodtracker.ui.theme.MoodTrackerTheme
+
+@Composable
+fun MoodTrackerTextField(
+    modifier: Modifier = Modifier,
+    value: String,
+    onValueChange: (String) -> Unit,
+    isError: Boolean = false,
+    labelText: String? = null,
+    errorHint: String? = null,
+    enabled: Boolean = true,
+    singleLine: Boolean = true,
+    readOnly: Boolean = false,
+    trailingIcon: @Composable (() -> Unit)? = null,
+    leadingIcon: @Composable (() -> Unit)? = null,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+) {
+    OutlinedTextField(
+        value = value,
+        keyboardActions = keyboardActions,
+        keyboardOptions = keyboardOptions,
+        singleLine = singleLine,
+        enabled = enabled,
+        onValueChange = onValueChange,
+        isError = isError,
+        readOnly = readOnly,
+        colors = OutlinedTextFieldDefaults.colors(
+            errorBorderColor = MaterialTheme.colorScheme.error,
+            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+            focusedBorderColor = MaterialTheme.colorScheme.primary,
+
+            ),
+        label = {
+            labelText?.let {
+                Text(
+                    text = labelText,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.outline
+                )
+            }
+        },
+        supportingText = {
+            if (isError && errorHint != null) {
+                Text(
+                    text = errorHint,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+        },
+        shape = RoundedCornerShape(16.dp),
+        modifier = modifier
+            .fillMaxWidth(),
+        trailingIcon = {
+            if (trailingIcon != null) {
+                trailingIcon.invoke()
+            } else if (isError) {
+                Icon(
+                    imageVector = Icons.Outlined.Info,
+                    tint = MaterialTheme.colorScheme.error,
+                    contentDescription = null
+                )
+            }
+        },
+        leadingIcon = leadingIcon
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun Preview() {
+    MoodTrackerTheme {
+        MoodTrackerTextField(
+            value = "",
+            onValueChange = {},
+            labelText = "Логин",
+            isError = false
+        )
+    }
+}
